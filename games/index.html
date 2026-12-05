@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ألعاب محمد — شطرنج ودومينو مجانًا</title>
+<meta name="description" content="شطرنج ودومينو كاملين بمستويات متعددة، يفتح كل مستوى اللي بعده. العب مجانًا على الموبايل أو الكمبيوتر.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body dir="rtl">
+
+<header class="g-header">
+  <div class="g-wrap g-header-inner">
+    <a class="g-brand" href="index.html">
+      <span class="g-brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="3.4"/><path d="M8.6 11h6.8c1 2.6 1.9 5.2 2.4 7.6H6.2C6.7 16.2 7.6 13.6 8.6 11z"/><rect x="5.6" y="19" width="12.8" height="2.6" rx="1.3"/></svg></span>
+      <span><span data-i18n="site">ألعاب محمد</span><small data-i18n="siteSub">شطرنج ودومينو</small></span>
+    </a>
+    <span class="g-header-spacer"></span>
+    <button class="g-icon-btn" id="btnSound" title="الصوت" aria-label="sound"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+    <button class="g-icon-btn" id="btnLang" title="Language">EN</button>
+  </div>
+</header>
+
+<main class="g-wrap">
+  <section class="g-hero">
+    <h1><span data-i18n="hubTitle">العب شطرنج ودومينو</span></h1>
+    <p data-i18n="hubLead">لعبتان كاملتان بمستويات، كل مستوى يفتح اللي بعده. العب على الموبايل أو الكمبيوتر، والتقدم بيتحفظ تلقائيًا.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-key="hubTop" data-ad-format="leaderboard"><span class="ad-label">Ad</span></div>
+
+  <section class="g-games">
+    <a class="g-game-card" href="chess.html">
+      <div class="g-game-art g-art-chess">
+        <svg viewBox="0 0 45 45" aria-hidden="true">
+          <g fill="#f6f3ea" stroke="#0b0e15" stroke-width="1.1">
+            <circle cx="22.5" cy="12.6" r="5.4"/>
+            <path d="M17.4 18.4h10.2c1.5 4 3 8.2 4.2 12.1H13.2c1.2-3.9 2.7-8.1 4.2-12.1z"/>
+            <rect x="11.4" y="29.9" width="22.2" height="5" rx="2.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="g-game-body">
+        <div class="g-game-title"><span data-i18n="chess">شطرنج</span> </div>
+        <div class="g-game-desc" data-i18n="chessDesc">شطرنج كامل بالقواعد الرسمية: تبييت، أكل بالتجاوز، ترقية، كش مات، تعادل. عشر مستويات ضد ذكاء اصطناعي بيقوى مع كل مستوى.</div>
+        <div class="g-tags">
+          <span class="g-tag g-tag-gold">10 <span data-i18n="levels">مستويات</span></span>
+          <span class="g-tag">موبايل + كمبيوتر</span>
+          <span class="g-tag">حفظ تلقائي</span>
+        </div>
+        <div class="g-progress-line">
+          <span id="chessMeta">—</span>
+          <span class="g-bar"><i id="chessBar" style="width:0%"></i></span>
+        </div>
+        <span class="g-btn g-btn-primary g-btn-block" id="chessBtn" data-i18n="play">العب</span>
+      </div>
+    </a>
+
+    <a class="g-game-card" href="domino.html">
+      <div class="g-game-art g-art-domino">
+        <svg viewBox="0 0 45 45" aria-hidden="true">
+          <g transform="translate(2,8) rotate(-12 20 14)">
+            <rect x="2" y="4" width="18" height="9" rx="1.6" fill="#fbfaf5" stroke="#0b0e15" stroke-width="1"/>
+            <line x1="11" y1="4" x2="11" y2="13" stroke="#2a2a2a" stroke-width="0.9"/>
+            <circle cx="6" cy="8.5" r="1.1" fill="#1a1a1a"/><circle cx="16" cy="8.5" r="1.1" fill="#1a1a1a"/>
+            <rect x="22" y="14" width="18" height="9" rx="1.6" fill="#fbfaf5" stroke="#0b0e15" stroke-width="1"/>
+            <line x1="31" y1="14" x2="31" y2="23" stroke="#2a2a2a" stroke-width="0.9"/>
+            <circle cx="26.5" cy="17" r="1.1" fill="#1a1a1a"/><circle cx="26.5" cy="21" r="1.1" fill="#1a1a1a"/>
+            <circle cx="35.5" cy="17" r="1.1" fill="#1a1a1a"/><circle cx="35.5" cy="21" r="1.1" fill="#1a1a1a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="g-game-body">
+        <div class="g-game-title"><span data-i18n="domino">دومينو</span> </div>
+        <div class="g-game-desc" data-i18n="dominoDesc">دومينو دبل-ستة بقواعد اللعب الرسمية: ٧ قطع لكل لاعب، السحب من المخزن، حساب النقاط، وعشر مستويات بمستوى ذكاء متزايد.</div>
+        <div class="g-tags">
+          <span class="g-tag g-tag-gold">10 <span data-i18n="levels">مستويات</span></span>
+          <span class="g-tag">موبايل + كمبيوتر</span>
+          <span class="g-tag">حفظ تلقائي</span>
+        </div>
+        <div class="g-progress-line">
+          <span id="dominoMeta">—</span>
+          <span class="g-bar"><i id="dominoBar" style="width:0%"></i></span>
+        </div>
+        <span class="g-btn g-btn-primary g-btn-block" id="dominoBtn" data-i18n="play">العب</span>
+      </div>
+    </a>
+  </section>
+
+  <div class="ad-slot" data-ad-key="hubBottom" data-ad-format="leaderboard"><span class="ad-label">Ad</span></div>
+</main>
+
+<footer class="g-foot">
+  <div class="g-wrap">
+    <a href="privacy.html" data-i18n="privacy">الخصوصية</a> ·
+    <span data-i18n="site">ألعاب محمد</span>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/page.js"></script>
+<script src="js/hub.js"></script>
+</body>
+</html>
