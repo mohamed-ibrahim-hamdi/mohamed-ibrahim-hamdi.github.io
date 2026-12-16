@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scientific Calculator | آلة حاسبة علمية - Mohamed Ibrahim</title>
+<meta name="description" content="Free scientific calculator: powers, roots, trigonometry in degrees or radians, logarithms, factorial, constants, parentheses and history. آلة حاسبة علمية مجانية بتشتغل على الموبايل.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="https://mohamed-ibrahim-hamdi.github.io/calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0c10;--tx:#f3f5fa;--mu:#a9b1bf;--ln:#232835;--cy:#7de3ff;--pk:#ff9ad5;--pad:clamp(14px,4vw,40px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(900px 500px at 50% 0,#13214a,#0b0c10 70%) no-repeat,var(--bg);color:var(--tx);font-family:"Space Grotesk","Cairo",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;gap:12px;padding:12px var(--pad);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(11,12,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .brand{font-weight:700;font-size:18px;direction:ltr}
+.top .sp{flex:1}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:12px;font-weight:700;font-size:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pill:hover{border-color:var(--cy)}
+main{max-width:900px;margin:0 auto;padding:22px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;justify-content:center;align-items:start}
+h1{grid-column:1/-1;font-size:clamp(24px,5vw,34px);line-height:1.25}
+h1 small{display:block;color:var(--cy);font-size:13px;letter-spacing:3px;text-transform:uppercase;direction:ltr;text-align:start;margin-bottom:6px;font-weight:500}
+.calc{border:1px solid var(--ln);background:#10131b;border-radius:26px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);min-width:0}
+.screen{direction:ltr;text-align:right;background:#080a11;border:1px solid #1b1f2b;border-radius:18px;padding:10px 16px 12px;height:128px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hl{height:22px;line-height:22px;color:var(--mu);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex{height:44px;line-height:44px;font-size:30px;font-weight:500;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.ex::-webkit-scrollbar{display:none}
+.pv{height:24px;line-height:24px;font-size:18px;color:var(--cy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv.err{color:var(--pk)}
+.mode{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--mu);height:18px;margin:6px 4px 8px;letter-spacing:1px}
+.mode b{color:var(--cy);font-weight:700}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.k{min-height:54px;border-radius:14px;border:1px solid #232a3d;background:#161a26;font-size:19px;font-weight:500;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .12s,transform .08s,border-color .12s;padding:0 2px}
+.k:hover{border-color:#3a4a78}
+.k:active{transform:scale(.95);background:#202740}
+.k.f{background:#121626;color:#cdd6ea;font-size:16px}
+.k.o{background:rgba(125,227,255,.1);color:var(--cy);border-color:rgba(125,227,255,.28);font-size:22px}
+.k.c{background:rgba(255,154,213,.12);color:var(--pk);border-color:rgba(255,154,213,.3)}
+.k.eq{background:#fff;color:#111;border-color:#fff;font-weight:700;font-size:24px}
+.k.eq:active{background:#dfe6f5}
+.k.on{background:rgba(125,227,255,.2);border-color:var(--cy);color:var(--cy)}
+.k sup{font-size:.65em}
+.side{border:1px solid var(--ln);background:#10131b;border-radius:26px;padding:18px;min-width:0}
+.side .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.side h2{font-size:18px}
+.side .clr{background:none;border:1px solid #2a3350;border-radius:10px;color:var(--mu);padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+#hist{scrollbar-width:thin;scrollbar-color:#2a3350 transparent;list-style:none;padding:0;margin:0;max-height:430px;overflow-y:auto}
+#hist li{direction:ltr;text-align:right;border-top:1px solid #1b1f2b;padding:10px 6px;cursor:pointer;border-radius:8px}
+#hist li:hover{background:rgba(255,255,255,.04)}
+#hist .e{color:var(--mu);font-size:14px;overflow-wrap:anywhere}
+#hist .r{font-size:20px;color:var(--cy);overflow-wrap:anywhere}
+.empty{color:var(--mu);font-size:15px}
+.hint{color:var(--mu);font-size:13px;margin-top:14px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);max-width:460px}.side{order:2}.hint{display:none}#hist{max-height:260px}}
+@media(max-width:480px){.top .brand{display:none}}
+@media(max-width:380px){.k{font-size:17px;min-height:50px}.k.f{font-size:14px}.pad{gap:6px}.ex{font-size:26px}}
+@media (hover:none){.hint{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="pill" href="/#works" id="back"></a>
+  <span class="sp"></span>
+  <span class="brand">Mohamed Ibrahim</span>
+  <button class="pill" id="lang" type="button"></button>
+</header>
+<main>
+  <h1><small>Scientific Calculator</small><span id="ttl"></span></h1>
+  <section class="calc" aria-label="Calculator">
+    <div class="screen" aria-live="polite">
+      <div class="hl" id="hl"></div>
+      <div class="ex" id="ex" role="textbox" aria-readonly="true"></div>
+      <div class="pv" id="pv"></div>
+    </div>
+    <div class="mode"><span id="mAngle"></span><span id="mInv"></span></div>
+    <div class="pad" id="pad"></div>
+  </section>
+  <aside class="side">
+    <div class="hd"><h2 id="hh"></h2><button class="clr" id="clr" type="button"></button></div>
+    <ul id="hist"></ul>
+    <p class="hint" id="hint"></p>
+  </aside>
+</main>
+<script>
+(function(){
+"use strict";
+var TX={
+ar:{back:"→ أعمالي",ttl:"آلة حاسبة علمية",hh:"السجل",clr:"مسح السجل",none:"لسه مفيش عمليات.",err:"خطأ",toggle:"English",
+ hint:"الكيبورد: أرقام وعمليات + - * / ^ ( ) ! % ، Enter للنتيجة، Backspace للمسح، Esc لمسح الكل. اختصارات: s sin، c cos، t tan، l ln، g log، r جذر، p π.",
+ deg:"درجات",rad:"راديان",inv:"عكسي",errs:{div:"القسمة على صفر",dom:"قيمة خارج المجال",syn:"صيغة غير صحيحة",big:"الرقم كبير جدًا",fac:"المضروب للأعداد الصحيحة الموجبة فقط"}},
+en:{back:"← My work",ttl:"Scientific Calculator",hh:"History",clr:"Clear history",none:"No calculations yet.",err:"Error",toggle:"العربية",
+ hint:"Keyboard: digits and + - * / ^ ( ) ! %, Enter for result, Backspace to delete, Esc to clear. Shortcuts: s sin, c cos, t tan, l ln, g log, r square root, p pi.",
+ deg:"DEG",rad:"RAD",inv:"INV",errs:{div:"Division by zero",dom:"Value out of domain",syn:"Invalid expression",big:"Number too large",fac:"Factorial needs a non-negative integer"}}
+};
+var lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch(e){}
+if(!TX[lang])lang="ar";
+var st={expr:"",res:false,deg:true,inv:false,ans:0,hist:[]};
+try{st.hist=JSON.parse(localStorage.getItem("calcHist")||"[]")||[];if(!Array.isArray(st.hist))st.hist=[]}catch(e){st.hist=[]}
+try{var dm=localStorage.getItem("calcDeg");if(dm!==null)st.deg=dm==="1"}catch(e){}
+var $=function(i){return document.getElementById(i)};
+
+/* ---------- math core ---------- */
+function CalcError(k){this.k=k}
+function r15(x){return isFinite(x)&&x!==0?parseFloat(x.toPrecision(15)):x}
+function chk(x){if(!isFinite(x)){throw new CalcError(isNaN(x)?"dom":"big")}return x}
+function snap(x){return Math.abs(x)<1e-15?0:x}
+function toRad(x){return st.deg?x*Math.PI/180:x}
+function fromRad(x){return st.deg?x*180/Math.PI:x}
+function sinA(x){
+ if(st.deg){var r=((x%360)+360)%360;
+  if(r%180===0)return 0;if(r===90)return 1;if(r===270)return -1;
+  if(r===30||r===150)return .5;if(r===210||r===330)return -.5}
+ return snap(Math.sin(toRad(x)))}
+function cosA(x){if(st.deg)return sinA(x+90);return snap(Math.cos(x))}
+function tanA(x){var c=cosA(x);if(Math.abs(c)<1e-14)throw new CalcError("dom");return r15(sinA(x)/c)}
+function fact(n){if(n<0||Math.floor(n)!==n)throw new CalcError("fac");if(n>170)throw new CalcError("big");var f=1;for(var i=2;i<=n;i++)f*=i;return f}
+var FN={
+ "sin":sinA,"cos":cosA,"tan":tanA,
+ "sin⁻¹":function(x){if(Math.abs(x)>1)throw new CalcError("dom");return r15(fromRad(Math.asin(x)))},
+ "cos⁻¹":function(x){if(Math.abs(x)>1)throw new CalcError("dom");return r15(fromRad(Math.acos(x)))},
+ "tan⁻¹":function(x){return r15(fromRad(Math.atan(x)))},
+ "ln":function(x){if(x<=0)throw new CalcError("dom");return Math.log(x)},
+ "log":function(x){if(x<=0)throw new CalcError("dom");return r15(Math.log10(x))},
+ "√":function(x){if(x<0)throw new CalcError("dom");return Math.sqrt(x)},
+ "∛":function(x){return Math.cbrt(x)}
+};
+var NAMES=["sin⁻¹","cos⁻¹","tan⁻¹","sin","cos","tan","ln","log","√","∛","Ans"];
+function tokenize(s){
+ var t=[],i=0,m;
+ while(i<s.length){
+  var rest=s.slice(i),ch=s[i];
+  if(/\s/.test(ch)){i++;continue}
+  m=/^(\d+\.?\d*|\.\d+)(E[+\-−]?\d+)?/.exec(rest);
+  if(m){t.push({t:"n",v:parseFloat(m[0].replace("−","-"))});i+=m[0].length;continue}
+  var nm=null;for(var j=0;j<NAMES.length;j++){if(rest.indexOf(NAMES[j])===0){nm=NAMES[j];break}}
+  if(nm){t.push(nm==="Ans"?{t:"n",v:st.ans}:{t:"f",v:nm});i+=nm.length;continue}
+  if(ch==="π"){t.push({t:"n",v:Math.PI});i++;continue}
+  if(ch==="e"){t.push({t:"n",v:Math.E});i++;continue}
+  if("+−-×÷*/^()!%".indexOf(ch)>=0){t.push({t:"o",v:ch==="-"?"−":ch==="*"?"×":ch==="/"?"÷":ch});i++;continue}
+  throw new CalcError("syn")}
+ return t}
+function parse(tokens){
+ var p=0;
+ function pk(){return tokens[p]}
+ function isOp(v){var k=tokens[p];return k&&k.t==="o"&&k.v===v}
+ function expr(){
+  var l=term();
+  while(isOp("+")||isOp("−")){
+   var op=tokens[p++].v,r=term();
+   l={t:"b",o:op,l:l,r:r}}
+  return l}
+ function startsOperand(){var k=pk();return k&&(k.t==="n"||k.t==="f"||(k.t==="o"&&k.v==="("))}
+ function term(){
+  var l=unary();
+  for(;;){
+   if(isOp("×")||isOp("÷")){var op=tokens[p++].v;l={t:"b",o:op,l:l,r:unary()}}
+   else if(startsOperand()){l={t:"b",o:"×",l:l,r:unary()}}
+   else break}
+  return l}
+ function unary(){
+  if(isOp("−")){p++;return{t:"neg",x:unary()}}
+  if(isOp("+")){p++;return unary()}
+  return power()}
+ function power(){
+  var b=post();
+  if(isOp("^")){p++;return{t:"b",o:"^",l:b,r:unary()}}
+  return b}
+ function post(){
+  var x=primary();
+  for(;;){
+   if(isOp("!")){p++;x={t:"fact",x:x}}
+   else if(isOp("%")){p++;x={t:"pct",x:x}}
+   else break}
+  return x}
+ function primary(){
+  var k=pk();
+  if(!k)throw new CalcError("syn");
+  if(k.t==="n"){p++;return{t:"num",v:k.v}}
+  if(k.t==="f"){p++;var arg;
+   if(isOp("(")){p++;arg=expr();if(isOp(")"))p++;else throw new CalcError("syn")}
+   else{arg=post()}
+   return{t:"fn",f:k.v,x:arg}}
+  if(k.t==="o"&&k.v==="("){p++;var e=expr();if(isOp(")"))p++;else throw new CalcError("syn");return e}
+  throw new CalcError("syn")}
+ var tree=expr();
+ if(p<tokens.length)throw new CalcError("syn");
+ return tree}
+function ev(n){
+ switch(n.t){
+  case"num":return n.v;
+  case"neg":return -ev(n.x);
+  case"pct":return r15(ev(n.x)/100);
+  case"fact":return fact(ev(n.x));
+  case"fn":return chk(r15(FN[n.f](ev(n.x))));
+  case"b":
+   var a=ev(n.l),b;
+   if((n.o==="+"||n.o==="−")&&n.r.t==="pct"){b=r15(a*ev(n.r.x)/100)}else b=ev(n.r);
+   var v;
+   if(n.o==="+")v=a+b;else if(n.o==="−")v=a-b;else if(n.o==="×")v=a*b;
+   else if(n.o==="÷"){if(b===0)throw new CalcError("div");v=a/b}
+   else{if(a===0&&b<0)throw new CalcError("div");v=Math.pow(a,b);if(isNaN(v))throw new CalcError("dom")}
+   return chk(r15(v))}
+ throw new CalcError("syn")}
+function closeParens(s){
+ var o=0,c=0;for(var i=0;i<s.length;i++){if(s[i]==="(")o++;else if(s[i]===")")c++}
+ // function names are always followed by "(" so counting parens is enough
+ return s+(o>c?new Array(o-c+1).join(")"):"")}
+function evaluate(s){return ev(parse(tokenize(closeParens(s))))}
+function fmt(v){
+ if(v===0||Object.is(v,-0))return"0";
+ var a=Math.abs(v),x=parseFloat(v.toPrecision(12));
+ if(a>=1e12||a<1e-6)return x.toExponential().replace("e","E");
+ return String(x)}
+
+/* ---------- editing ---------- */
+var OPS="+−×÷^";
+var FUNC_RE=/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|ln\(|log\(|√\(|∛\()$/;
+function last(){return st.expr.slice(-1)}
+function startNew(){if(st.res){st.expr="";st.res=false}}
+function put(tok){
+ var isDigit=/^[0-9]$/.test(tok);
+ if(st.res){
+  if(isDigit||tok==="."||tok==="("||tok==="π"||tok==="e"||FUNC_RE.test(tok)||tok==="Ans"){st.expr="";}
+  st.res=false}
+ var l=last();
+ if(tok==="."){var m=/(\d*\.?\d*)$/.exec(st.expr);if(m&&m[1].indexOf(".")>=0)return;
+  if(!/[0-9]$/.test(l))tok="0."}
+ if(isDigit&&(l===")"||l==="!"||l==="%"||l==="π"||l==="e"))tok="×"+tok;
+ if(tok==="E")return;
+ if(OPS.indexOf(tok)>=0){
+  if(st.expr===""){if(tok==="−"){st.expr="−";return}else if(tok!=="+"){return}else return}
+  if(OPS.indexOf(l)>=0){
+   if(tok==="−"&&(l==="×"||l==="÷"||l==="^")){st.expr+=tok;return}
+   if(st.expr.length>1&&OPS.indexOf(st.expr.slice(-2,-1))>=0&&(l==="−")){st.expr=st.expr.slice(0,-2)+tok;return}
+   st.expr=st.expr.slice(0,-1)+tok;return}
+  if(l==="("&&tok!=="−")return;
+  if(FUNC_RE.test(st.expr)&&tok!=="−")return}
+ if((tok==="!"||tok==="%")&&!/[0-9)πe!%]$/.test(l))return;
+ if(tok===")"){var o=(st.expr.match(/\(/g)||[]).length,c=(st.expr.match(/\)/g)||[]).length;if(c>=o||l==="("||OPS.indexOf(l)>=0)return}
+ st.expr+=tok}
+function putFunc(name){put(name+"(")}
+function back(){
+ if(st.res){st.res=false;st.expr="";return}
+ if(FUNC_RE.test(st.expr))st.expr=st.expr.replace(FUNC_RE,"");
+ else if(/Ans$/.test(st.expr))st.expr=st.expr.slice(0,-3);
+ else st.expr=st.expr.slice(0,-1)}
+function allClear(){st.expr="";st.res=false;$("hl").textContent=""}
+function sign(){
+ if(st.res)st.res=false;
+ var m=/\(−(\d+\.?\d*|\.\d+)(E[+\-−]?\d+)?\)$/.exec(st.expr);
+ if(m){st.expr=st.expr.slice(0,m.index)+m[0].slice(2,-1);return}
+ m=/(\d+\.?\d*|\.\d+)(E[+\-−]?\d+)?$/.exec(st.expr);
+ if(m){var pre=st.expr.slice(0,m.index);
+  if(pre.slice(-1)==="−"&&(pre.length===1||/[\(×÷^]$/.test(pre.slice(0,-1)))){st.expr=pre.slice(0,-1)+m[0];return}
+  st.expr=pre+"(−"+m[0]+")";return}
+ if(st.expr===""||/[+−×÷^(]$/.test(st.expr)){st.expr+="(−"}}
+var lastErr="";
+function equals(){
+ if(!st.expr)return true;
+ try{
+  var v=evaluate(st.expr),shown=fmt(v);
+  var ex=st.expr;
+  st.ans=parseFloat(shown.replace("E","e"));
+  st.hist.unshift({e:closeParens(ex),r:shown});st.hist=st.hist.slice(0,30);
+  try{localStorage.setItem("calcHist",JSON.stringify(st.hist))}catch(e){}
+  $("hl").textContent=closeParens(ex)+" =";
+  st.expr=shown;st.res=true;renderHist();
+ }catch(err){
+  if(err instanceof CalcError){lastErr=err.k;return false}else throw err}
+ return true
+}
+function showErr(k){var pv=$("pv");pv.textContent=TX[lang].err+": "+TX[lang].errs[k];pv.className="pv err"}
+
+/* ---------- UI ---------- */
+var KEYS=[
+ ["inv","INV","f"],["deg","DEG","f"],["(","(","f"],[")",")","f"],["π","π","f"],
+ ["sin","sin","f"],["cos","cos","f"],["tan","tan","f"],["ln","ln","f"],["log","log","f"],
+ ["sqrt","√","f"],["sq","x<sup>2</sup>","f"],["pow","x<sup>y</sup>","f"],["!","n!","f"],["e","e","f"],
+ ["7","7",""],["8","8",""],["9","9",""],["÷","÷","o"],["ac","AC","c"],
+ ["4","4",""],["5","5",""],["6","6",""],["×","×","o"],["bk","⌫","c"],
+ ["1","1",""],["2","2",""],["3","3",""],["−","−","o"],["%","%","o"],
+ ["0","0",""],[".",".",""],["pm","±",""],["+","+","o"],["=","=","eq"]];
+var LABEL={sin:["sin","sin<sup>−1</sup>"],cos:["cos","cos<sup>−1</sup>"],tan:["tan","tan<sup>−1</sup>"],ln:["ln","e<sup>x</sup>"],log:["log","10<sup>x</sup>"],sqrt:["√","∛"],sq:["x<sup>2</sup>","x<sup>3</sup>"]};
+var ARIA={"÷":"divide","×":"multiply","−":"minus","+":"plus","=":"equals",bk:"backspace",ac:"all clear",pm:"plus minus","%":"percent",sqrt:"root",sq:"square",pow:"power","!":"factorial"};
+function buildPad(){
+ var h="";KEYS.forEach(function(k){h+='<button type="button" class="k '+k[2]+'" data-k="'+k[0]+'" id="k-'+(/^[0-9]$/.test(k[0])?k[0]:k[0].replace(/[^a-z0-9]/gi,function(c){return"_"+c.charCodeAt(0)}))+'" aria-label="'+(ARIA[k[0]]||k[0])+'">'+k[1]+"</button>"});
+ $("pad").innerHTML=h}
+function press(k){
+ var inv=st.inv,useInv=false;
+ switch(k){
+  case"inv":st.inv=!st.inv;draw();return;
+  case"deg":st.deg=!st.deg;try{localStorage.setItem("calcDeg",st.deg?"1":"0")}catch(e){}draw();return;
+  case"sin":case"cos":case"tan":putFunc(inv?k+"⁻¹":k);useInv=true;break;
+  case"ln":if(inv)put("e^(");else putFunc("ln");useInv=true;break;
+  case"log":if(inv)put("10^(");else putFunc("log");useInv=true;break;
+  case"sqrt":putFunc(inv?"∛":"√");useInv=true;break;
+  case"sq":if(st.res)st.res=false;put("^"+(inv?"3":"2"));useInv=true;break;
+  case"pow":put("^");break;
+  case"ac":allClear();break;
+  case"bk":back();break;
+  case"pm":sign();break;
+  case"=":var ok=equals();st.inv=false;if(ok===false){draw(true);showErr(lastErr);return}draw(true);return;
+  default:put(k)}
+ if(useInv)st.inv=false;
+ draw()}
+function draw(keep){
+ var ex=$("ex");ex.textContent=st.expr||"0";ex.scrollLeft=ex.scrollWidth;
+ var pv=$("pv");pv.className="pv";
+ if(!keep||!st.res){
+  pv.textContent="";
+  if(st.expr&&!st.res){
+   try{var s=closeParens(st.expr);if(/[0-9)πe!%]$/.test(st.expr)&&/[+−×÷^!%(]/.test(s.replace(/^−/,""))){pv.textContent="= "+fmt(evaluate(st.expr))}}catch(e){}}}
+ else pv.textContent="";
+ var t=TX[lang];
+ $("mAngle").innerHTML=(st.deg?"<b>"+t.deg+"</b> / "+t.rad:t.deg+" / <b>"+t.rad+"</b>");
+ $("mInv").innerHTML=st.inv?"<b>"+t.inv+"</b>":"";
+ $("k-inv").classList.toggle("on",st.inv);
+ $("k-deg").textContent=st.deg?"DEG":"RAD";$("k-deg").classList.toggle("on",!st.deg);
+ Object.keys(LABEL).forEach(function(n){$("k-"+n).innerHTML=LABEL[n][st.inv?1:0]})}
+function renderHist(){
+ var ul=$("hist"),t=TX[lang];
+ if(!st.hist.length){ul.innerHTML='<li class="empty" style="cursor:default;direction:inherit;text-align:start">'+t.none+"</li>";return}
+ ul.innerHTML=st.hist.map(function(h,i){return'<li data-i="'+i+'" tabindex="0"><div class="e">'+esc(h.e)+' =</div><div class="r">'+esc(h.r)+"</div></li>"}).join("")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function applyLang(){
+ var t=TX[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("back").textContent=t.back;$("ttl").textContent=t.ttl;$("hh").textContent=t.hh;$("clr").textContent=t.clr;
+ $("lang").textContent=t.toggle;$("hint").textContent=t.hint;
+ document.title=lang==="ar"?"آلة حاسبة علمية | Mohamed Ibrahim":"Scientific Calculator | Mohamed Ibrahim";
+ renderHist();draw(st.res)}
+buildPad();
+$("pad").addEventListener("click",function(e){var b=e.target.closest("button");if(b)press(b.getAttribute("data-k"))});
+$("hist").addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(!li)return;
+ var h=st.hist[+li.getAttribute("data-i")];
+ if(e.target.closest(".e")){st.expr=h.e;st.res=false}else{st.expr=h.r;st.res=true;$("hl").textContent=h.e+" ="}
+ draw(st.res)});
+$("clr").addEventListener("click",function(){st.hist=[];try{localStorage.removeItem("calcHist")}catch(e){}renderHist()});
+$("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()});
+document.addEventListener("keydown",function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ var tg=e.target&&e.target.tagName;
+ var k=e.key,m=null;
+ if(k==="Enter"||k==="="){if(tg==="BUTTON"&&k==="Enter"&&e.target.closest("#pad"))return;press("=");e.preventDefault();return}
+ if(/^[0-9]$/.test(k))m=k;
+ else if(k===".")m=".";
+ else if(k===",")m=".";
+ else if(k==="+")m="+";
+ else if(k==="-")m="−";
+ else if(k==="*"||k==="x"||k==="X")m="×";
+ else if(k==="/")m="÷";
+ else if(k==="^")m="pow";
+ else if(k==="(")m="(";
+ else if(k===")")m=")";
+ else if(k==="!")m="!";
+ else if(k==="%")m="%";
+ else if(k==="Backspace")m="bk";
+ else if(k==="Escape"||k==="Delete")m="ac";
+ else if(k==="p")m="π";
+ else if(k==="e")m="e";
+ else if(k==="s")m="sin";else if(k==="c")m="cos";else if(k==="t")m="tan";
+ else if(k==="l")m="ln";else if(k==="g")m="log";else if(k==="r")m="sqrt";
+ if(m!==null){press(m);e.preventDefault()}});
+window.__calc={evaluate:function(s,deg){var o=st.deg;if(deg!==undefined)st.deg=deg;try{return fmt(evaluate(s))}catch(e){return"ERR:"+(e.k||e.message)}finally{st.deg=o}}};
+applyLang();
+})();
+</script>
+</body>
+</html>
