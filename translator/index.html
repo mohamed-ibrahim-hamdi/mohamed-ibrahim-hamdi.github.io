@@ -50,6 +50,7 @@ textarea,.out{width:100%;height:220px;background:transparent;border:0;resize:non
 .priv .lk{flex:none;font-size:12px;color:var(--cy);opacity:.7}
 @media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}textarea,.out{height:170px;font-size:19px}.bar{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px}.swap{width:44px}select{font-size:15px;padding:0 8px}}
 @media(max-width:480px){.top .brand{display:none}.pill.go{width:100%}}
+@media(max-width:380px){.bar{grid-template-columns:minmax(0,1fr);gap:8px}.swap{width:100%;min-height:40px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -92,12 +93,12 @@ var RTL={ar:1,fa:1,ur:1,he:1};
 var MM={pt:"pt-PT"};
 var TTS={ar:"ar-SA",en:"en-US",fr:"fr-FR",es:"es-ES",tr:"tr-TR",de:"de-DE",it:"it-IT",pt:"pt-PT",ru:"ru-RU",nl:"nl-NL",fa:"fa-IR",ur:"ur-PK",id:"id-ID",ja:"ja-JP"};
 var TX={
-ar:{back:"→ أعمالي",ttl:"مترجم فوري",toggle:"English",auto:"اكتشاف اللغة تلقائيًا",lIn:"النص الأصلي",lOut:"الترجمة",ph:"الترجمة هتظهر هنا",place:"اكتب أو الصق النص هنا",go:"ترجم",busy:"بترجم...",clr:"مسح",copy:"نسخ",copied:"تم النسخ ✓",
+ar:{back:"→ أعمالي",ttl:"مترجم فوري",toggle:"English",auto:"تلقائي",lIn:"النص الأصلي",lOut:"الترجمة",ph:"الترجمة هتظهر هنا",place:"اكتب أو الصق النص هنا",go:"ترجم",busy:"بترجم...",clr:"مسح",copy:"نسخ",copied:"تم النسخ ✓",
  same:"اختار لغتين مختلفتين.",empty:"اكتب نص الأول.",neterr:"مفيش اتصال بخدمة الترجمة. جرّب تاني بعد شوية.",quota:"خلصت حصة الترجمة المجانية لليوم من الخدمة. جرّب بكرة أو قلّل النص.",fail:"الخدمة مرجّعتش ترجمة. جرّب تاني.",
  done:"تمت الترجمة",device:"تمت الترجمة على جهازك",detected:"اللغة المكتشفة: ",
  priv:"الترجمة الأونلاين بتبعت النص لـ MyMemory، فمتلصقش كلمات سر أو أرقام هوية أو مستندات خاصة.",
  note:"الترجمة آلية وبتتعمل من خدمة مجانية (MyMemory)، فمراجعة النصوص المهمة ضرورية. النص بيتبعت للخدمة عشان يتترجم. الحد اليومي المجاني حوالي ٥٠٠٠ حرف. المتصفحات اللي فيها مترجم مدمج (زي كروم الحديث) بتترجم على الجهاز من غير ما النص يخرج."},
-en:{back:"← My work",ttl:"Translator",toggle:"العربية",auto:"Detect language",lIn:"Source text",lOut:"Translation",ph:"The translation will appear here",place:"Type or paste text here",go:"Translate",busy:"Translating...",clr:"Clear",copy:"Copy",copied:"Copied ✓",
+en:{back:"← My work",ttl:"Translator",toggle:"العربية",auto:"Auto",lIn:"Source text",lOut:"Translation",ph:"The translation will appear here",place:"Type or paste text here",go:"Translate",busy:"Translating...",clr:"Clear",copy:"Copy",copied:"Copied ✓",
  same:"Pick two different languages.",empty:"Type some text first.",neterr:"Could not reach the translation service. Try again in a moment.",quota:"The free translation quota for today is used up. Try tomorrow or use shorter text.",fail:"The service returned no translation. Try again.",
  done:"Translated",device:"Translated on your device",detected:"Detected: ",
  priv:"Online translation sends your text to MyMemory, so don't paste passwords, ID numbers or private documents.",
