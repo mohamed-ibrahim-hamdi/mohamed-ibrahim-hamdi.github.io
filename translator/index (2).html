@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Translator | مترجم عربي إنجليزي وأكثر - Mohamed Ibrahim</title>
+<meta name="description" content="Free online translator: Arabic, English, French, Spanish, Turkish, German, Italian, Portuguese, Russian and more. مترجم مجاني عربي إنجليزي وفرنسي وإسباني وتركي وأكتر.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="https://mohamed-ibrahim-hamdi.github.io/translator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0c10;--tx:#f3f5fa;--mu:#a9b1bf;--ln:#232835;--cy:#7de3ff;--pk:#ff9ad5;--pad:clamp(14px,4vw,40px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(900px 500px at 50% 0,#13214a,#0b0c10 70%) no-repeat,var(--bg);color:var(--tx);font-family:"Space Grotesk","Cairo",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,select,textarea{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;gap:12px;padding:12px var(--pad);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(11,12,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .brand{font-weight:700;font-size:18px;direction:ltr}
+.top .sp{flex:1}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:12px;font-weight:700;font-size:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pill:hover{border-color:var(--cy)}
+.pill.go{background:#fff;color:#111;border-color:#fff;font-size:17px;padding:10px 28px}
+.pill.go:disabled{opacity:.55;cursor:wait}
+main{max-width:980px;margin:0 auto;padding:22px var(--pad) 40px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.25;margin-bottom:18px}
+h1 small{display:block;color:var(--cy);font-size:13px;letter-spacing:3px;text-transform:uppercase;direction:ltr;text-align:start;margin-bottom:6px;font-weight:500}
+.card{border:1px solid var(--ln);background:#10131b;border-radius:26px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
+select{width:100%;min-height:48px;border-radius:14px;border:1px solid #232a3d;background:#161a26;font-size:16px;padding:0 12px;cursor:pointer}
+.swap{min-height:48px;width:48px;border-radius:14px;border:1px solid rgba(125,227,255,.28);background:rgba(125,227,255,.1);color:var(--cy);font-size:20px;cursor:pointer}
+.swap:disabled{opacity:.4;cursor:not-allowed}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pane{background:#080a11;border:1px solid #1b1f2b;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.pane label{color:var(--mu);font-size:13px;letter-spacing:1px;margin-bottom:6px}
+textarea,.out{width:100%;height:220px;background:transparent;border:0;resize:none;font-size:20px;line-height:1.6;outline:0;overflow-y:auto}
+.out{white-space:pre-wrap;overflow-wrap:anywhere}
+.out.ph{color:#5b6377}
+.out.err{color:var(--pk);font-size:17px}
+.tools{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;flex-wrap:wrap}
+.ib{min-height:44px;min-width:44px;border-radius:12px;border:1px solid #232a3d;background:#161a26;font-size:15px;padding:0 14px;cursor:pointer}
+.ib:hover{border-color:#3a4a78}
+.cnt{margin-inline-start:auto;color:var(--mu);font-size:13px;direction:ltr}
+.act{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.status{color:var(--mu);font-size:14px;min-height:21px}
+.note{color:var(--mu);font-size:13.5px;margin-top:16px;max-width:760px}
+@media(max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}textarea,.out{height:170px;font-size:19px}.bar{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:8px}.swap{width:44px}select{font-size:15px;padding:0 8px}}
+@media(max-width:480px){.top .brand{display:none}.pill.go{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="pill" href="/#works" id="back"></a>
+  <span class="sp"></span>
+  <span class="brand">Mohamed Ibrahim</span>
+  <button class="pill" id="lang" type="button"></button>
+</header>
+<main>
+  <h1><small>Translator</small><span id="ttl"></span></h1>
+  <section class="card">
+    <div class="bar">
+      <select id="src" aria-label="From"></select>
+      <button class="swap" id="swap" type="button" aria-label="Swap languages">⇄</button>
+      <select id="dst" aria-label="To"></select>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <label for="in" id="lIn"></label>
+        <textarea id="in" dir="auto" maxlength="3000" spellcheck="false"></textarea>
+        <div class="tools"><button class="ib" id="clr" type="button"></button><button class="ib" id="spkIn" type="button" aria-label="Listen">🔊</button><span class="cnt" id="cnt">0 / 3000</span></div>
+      </div>
+      <div class="pane">
+        <label id="lOut"></label>
+        <div class="out ph" id="out" aria-live="polite"></div>
+        <div class="tools"><button class="ib" id="copy" type="button"></button><button class="ib" id="spkOut" type="button" aria-label="Listen">🔊</button></div>
+      </div>
+    </div>
+    <div class="act"><button class="pill go" id="go" type="button"></button><span class="status" id="st"></span></div>
+  </section>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function(){
+"use strict";
+var LANGS=[["ar","العربية","Arabic"],["en","English","English"],["fr","Français","French"],["es","Español","Spanish"],["tr","Türkçe","Turkish"],["de","Deutsch","German"],["it","Italiano","Italian"],["pt","Português","Portuguese"],["ru","Русский","Russian"],["nl","Nederlands","Dutch"],["fa","فارسی","Persian"],["ur","اردو","Urdu"],["id","Indonesia","Indonesian"],["ja","日本語","Japanese"]];
+var RTL={ar:1,fa:1,ur:1,he:1};
+var MM={pt:"pt-PT"};
+var TTS={ar:"ar-SA",en:"en-US",fr:"fr-FR",es:"es-ES",tr:"tr-TR",de:"de-DE",it:"it-IT",pt:"pt-PT",ru:"ru-RU",nl:"nl-NL",fa:"fa-IR",ur:"ur-PK",id:"id-ID",ja:"ja-JP"};
+var TX={
+ar:{back:"→ أعمالي",ttl:"مترجم فوري",toggle:"English",auto:"اكتشاف اللغة تلقائيًا",lIn:"النص الأصلي",lOut:"الترجمة",ph:"الترجمة هتظهر هنا",place:"اكتب أو الصق النص هنا",go:"ترجم",busy:"بترجم...",clr:"مسح",copy:"نسخ",copied:"تم النسخ ✓",
+ same:"اختار لغتين مختلفتين.",empty:"اكتب نص الأول.",neterr:"مفيش اتصال بخدمة الترجمة. جرّب تاني بعد شوية.",quota:"خلصت حصة الترجمة المجانية لليوم من الخدمة. جرّب بكرة أو قلّل النص.",fail:"الخدمة مرجّعتش ترجمة. جرّب تاني.",
+ done:"تمت الترجمة",device:"تمت الترجمة على جهازك",detected:"اللغة المكتشفة: ",
+ note:"الترجمة آلية وبتتعمل من خدمة مجانية (MyMemory)، فمراجعة النصوص المهمة ضرورية. النص بيتبعت للخدمة عشان يتترجم. الحد اليومي المجاني حوالي ٥٠٠٠ حرف. المتصفحات اللي فيها مترجم مدمج (زي كروم الحديث) بتترجم على الجهاز من غير ما النص يخرج."},
+en:{back:"← My work",ttl:"Translator",toggle:"العربية",auto:"Detect language",lIn:"Source text",lOut:"Translation",ph:"The translation will appear here",place:"Type or paste text here",go:"Translate",busy:"Translating...",clr:"Clear",copy:"Copy",copied:"Copied ✓",
+ same:"Pick two different languages.",empty:"Type some text first.",neterr:"Could not reach the translation service. Try again in a moment.",quota:"The free translation quota for today is used up. Try tomorrow or use shorter text.",fail:"The service returned no translation. Try again.",
+ done:"Translated",device:"Translated on your device",detected:"Detected: ",
+ note:"Machine translation from a free service (MyMemory), so check anything important. Your text is sent to that service to be translated. The free daily limit is about 5,000 characters. Browsers with a built-in translator (recent Chrome) translate on your device and the text never leaves it."}
+};
+var lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch(e){}
+if(!TX[lang])lang="ar";
+var $=function(i){return document.getElementById(i)};
+var busy=false;
+function fillSelects(){
+ var t=TX[lang],s=$("src"),d=$("dst"),sv=s.value||"auto",dv=d.value||"en";
+ var idx=lang==="ar"?1:2;
+ s.innerHTML='<option value="auto">'+t.auto+"</option>"+LANGS.map(function(l){return'<option value="'+l[0]+'">'+l[idx]+(lang==="ar"&&l[0]!=="ar"?"":"")+"</option>"}).join("");
+ d.innerHTML=LANGS.map(function(l){return'<option value="'+l[0]+'">'+l[idx]+"</option>"}).join("");
+ s.value=sv;d.value=dv}
+function applyLang(){
+ var t=TX[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("back").textContent=t.back;$("ttl").textContent=t.ttl;$("lang").textContent=t.toggle;
+ $("lIn").textContent=t.lIn;$("lOut").textContent=t.lOut;$("in").placeholder=t.place;
+ $("go").textContent=busy?t.busy:t.go;$("clr").textContent=t.clr;$("copy").textContent=t.copy;$("note").textContent=t.note;
+ document.title=lang==="ar"?"مترجم عربي إنجليزي وأكثر | Mohamed Ibrahim":"Translator | Mohamed Ibrahim";
+ fillSelects();
+ if($("out").classList.contains("ph"))$("out").textContent=t.ph}
+function save(){try{localStorage.setItem("trSrc",$("src").value);localStorage.setItem("trDst",$("dst").value)}catch(e){}}
+function setOut(text,cls){var o=$("out");o.textContent=text;o.className="out"+(cls?" "+cls:"");o.dir=cls?"auto":(RTL[$("dst").value]?"rtl":"ltr")}
+function status(m){$("st").textContent=m||""}
+function detect(s){
+ var a=(s.match(/[\u0600-\u06FF]/g)||[]).length,c=(s.match(/[\u0400-\u04FF]/g)||[]).length,j=(s.match(/[\u3040-\u30FF\u4E00-\u9FFF]/g)||[]).length,n=s.replace(/\s/g,"").length||1;
+ if(a/n>.3)return"ar";if(c/n>.3)return"ru";if(j/n>.3)return"ja";return null}
+function chunks(text){
+ var out=[],lines=text.split(/\n/);
+ lines.forEach(function(line){
+  if(!line.trim()){out.push("");return}
+  var parts=line.match(/[^.!?؟۔。]+[.!?؟۔。]*\s*/g)||[line],cur="";
+  parts.forEach(function(p){
+   while(p.length>450){var cut=p.lastIndexOf(" ",450);if(cut<100)cut=450;if(cur){out.push(cur.trim());cur=""}out.push(p.slice(0,cut).trim());p=p.slice(cut)}
+   if((cur+p).length>450){out.push(cur.trim());cur=p}else cur+=p});
+  if(cur.trim())out.push(cur.trim());
+  out.push("\u0000")});
+ return out}
+function clean(s){return String(s).replace(/<\/?g[^>]*>/g,"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+$/,"")}
+function remote(q,from,to){
+ var lp=(from==="auto"?"Autodetect":(MM[from]||from))+"|"+(MM[to]||to);
+ var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},15000);
+ return fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+encodeURIComponent(lp),{signal:ctl.signal}).then(function(r){clearTimeout(tm);return r.json()}).then(function(j){
+  var st=+j.responseStatus;
+  if(j.quotaFinished||st===429||/MYMEMORY WARNING|QUOTA/i.test(String(j.responseData&&j.responseData.translatedText)+String(j.responseDetails))){var e=new Error("quota");e.k="quota";throw e}
+  if(st!==200){var e2=new Error("fail");e2.k="fail";throw e2}
+  var best=j.responseData&&j.responseData.translatedText;
+  (j.matches||[]).some(function(m){if(m["created-by"]==="MT!"&&m.translation){best=m.translation;return true}});
+  if(!best){var e3=new Error("fail");e3.k="fail";throw e3}
+  var det=null;if(from==="auto"&&j.matches&&j.matches[0]&&j.matches[0].source)det=String(j.matches[0].source).slice(0,2).toLowerCase();
+  return{t:clean(best),det:det}
+ }).catch(function(e){clearTimeout(tm);if(e&&e.k)throw e;var n=new Error("net");n.k="neterr";throw n})}
+function onDevice(text,from,to){
+ if(!("Translator" in self)||from==="auto")return Promise.resolve(null);
+ return self.Translator.availability({sourceLanguage:from,targetLanguage:to}).then(function(a){
+  if(a!=="available")return null;
+  return self.Translator.create({sourceLanguage:from,targetLanguage:to}).then(function(tr){return tr.translate(text)})
+ }).catch(function(){return null})}
+function run(){
+ if(busy)return;
+ status("");
+ var t=TX[lang],text=$("in").value.trim(),from=$("src").value,to=$("dst").value;
+ if(!text){setOut(t.empty,"err");return}
+ if(from===to){setOut(t.same,"err");return}
+ busy=true;$("go").disabled=true;$("go").textContent=t.busy;status("");
+ var det=from==="auto"?detect(text):null;
+ var useFrom=from==="auto"&&det?det:from;
+ if(useFrom===to&&from==="auto"){busy=false;$("go").disabled=false;$("go").textContent=t.go;setOut(t.same,"err");return}
+ onDevice(text,useFrom,to).then(function(dev){
+  if(dev){setOut(dev);status(t.device);return}
+  var cs=chunks(text),res=new Array(cs.length),detected=det,p=Promise.resolve();
+  cs.forEach(function(c,i){p=p.then(function(){
+   if(c===""||c==="\u0000"){res[i]=c===""?"\n":"\n";return}
+   return remote(c,useFrom,to).then(function(r){res[i]=r.t+" ";if(!detected&&r.det)detected=r.det})})});
+  return p.then(function(){
+   var s=res.join("").replace(/ +\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+   setOut(s);
+   var nm=null;if(from==="auto"&&detected){LANGS.forEach(function(l){if(l[0]===detected)nm=l[lang==="ar"?1:2]})}
+   status(t.done+(nm?" · "+t.detected+nm:""))})
+ }).catch(function(e){setOut(t[e&&e.k]||t.fail,"err");status("")}).then(function(){busy=false;$("go").disabled=false;$("go").textContent=t.go});
+}
+function speak(text,l){
+ if(!text||!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=TTS[l]||l;speechSynthesis.speak(u)}
+$("go").addEventListener("click",run);
+$("in").addEventListener("input",function(){$("cnt").textContent=$("in").value.length+" / 3000"});
+$("in").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}});
+$("clr").addEventListener("click",function(){$("in").value="";$("cnt").textContent="0 / 3000";var o=$("out");o.className="out ph";o.textContent=TX[lang].ph;status("");$("in").focus()});
+$("copy").addEventListener("click",function(){
+ var o=$("out");if(o.classList.contains("ph")||o.classList.contains("err"))return;
+ var b=$("copy"),txt=o.textContent;
+ function ok(){b.textContent=TX[lang].copied;setTimeout(function(){b.textContent=TX[lang].copy},1500)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){});
+ else{var r=document.createRange();r.selectNodeContents(o);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){}}});
+$("spkIn").addEventListener("click",function(){var s=$("src").value;speak($("in").value,s==="auto"?(detect($("in").value)||"en"):s)});
+$("spkOut").addEventListener("click",function(){var o=$("out");if(!o.classList.contains("ph")&&!o.classList.contains("err"))speak(o.textContent,$("dst").value)});
+$("swap").addEventListener("click",function(){
+ var s=$("src"),d=$("dst");
+ var from=s.value==="auto"?(detect($("in").value)||"en"):s.value,to=d.value;
+ s.value=to;d.value=from;
+ var o=$("out");if(!o.classList.contains("ph")&&!o.classList.contains("err")){var tmp=o.textContent;$("in").value=tmp;$("cnt").textContent=tmp.length+" / 3000";o.className="out ph";o.textContent=TX[lang].ph}
+ save();if($("in").value.trim())run()});
+$("src").addEventListener("change",save);$("dst").addEventListener("change",save);
+$("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(e){}applyLang()});
+try{var a=localStorage.getItem("trSrc"),b=localStorage.getItem("trDst");fillSelects();if(a)$("src").value=a;if(b)$("dst").value=b}catch(e){}
+if(!$("dst").value)$("dst").value="en";
+if(!localStorage.getItem("trSrc")){$("src").value="auto"}
+if(!localStorage.getItem("trDst")){$("dst").value=lang==="ar"?"en":"ar"}
+applyLang();
+window.__tr={chunks:chunks,detect:detect};
+})();
+</script>
+</body>
+</html>
