@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Mohamed Ibrahim | Web & AI Developer in Cairo</title>
+<meta name="description" content="Mohamed Ibrahim - Computer Science student, web and AI developer in Cairo. Websites for businesses, AI applications, and 3D web experiences." />
+<meta name="keywords" content="Mohamed Ibrahim, web developer, AI developer, Cairo, Egypt, portfolio, websites, محمد إبراهيم, مطور مواقع, ذكاء اصطناعي" />
+<meta name="author" content="Mohamed Ibrahim" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0b0c10" />
+<link rel="canonical" href="https://mohamed-ibrahim-hamdi.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mohamed-ibrahim-hamdi.github.io/" />
+<meta property="og:title" content="Mohamed Ibrahim | Web & AI Developer" />
+<meta property="og:description" content="Computer Science student, web and AI developer in Cairo. Websites for businesses, AI applications, and 3D web experiences." />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Mohamed Ibrahim | Web & AI Developer" />
+<meta name="twitter:description" content="Computer Science student, web and AI developer in Cairo. Websites for businesses, AI applications, and 3D web experiences." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohamed Ibrahim","alternateName":"محمد إبراهيم","url":"https://mohamed-ibrahim-hamdi.github.io/","jobTitle":"Web & AI Developer","nationality":"Egyptian","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Arab Open University"},"knowsAbout":["Web development","Artificial intelligence","Three.js","WebGL","Sales","Marketing"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0b0c10;--tx:#f3f5fa;--mu:#a9b1bf;--ln:#232835;--cy:#7de3ff;--pk:#ff9ad5;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:"Space Grotesk","Cairo",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.25}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.nav{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;gap:26px;padding:14px var(--pad);background:rgba(11,12,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{font-size:20px;font-weight:700;white-space:nowrap;font-family:"Space Grotesk",sans-serif;direction:ltr}
+.nav nav{display:flex;gap:24px;margin-inline-start:12px}.nav nav a{color:#b8bfcc;font-size:16px}.nav nav a:hover{color:#fff}
+.nav .end{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#111;padding:13px 26px;border-radius:14px;font-weight:700;font-size:17px;transition:transform .2s,box-shadow .2s;border:1px solid #fff;cursor:pointer;font-family:inherit}
+.pill:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(125,227,255,.3)}
+.pill.g{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
+.pill.small{padding:8px 16px;font-size:15px;border-radius:12px}
+.hero{position:relative;min-height:min(900px,100svh);overflow:hidden;background:radial-gradient(900px 500px at 50% 35%,#13214a,#0b0c10 70%);display:flex;align-items:center;justify-content:center;padding:120px var(--pad) 80px}
+.aur{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.a1{width:520px;height:520px;background:#5b5cff;left:-80px;top:40px}.a2{width:460px;height:460px;background:#ff4fa3;right:-60px;top:80px;animation-delay:-5s}.a3{width:420px;height:420px;background:#14d9c0;left:40%;top:-120px;animation-delay:-9s}
+@keyframes drift{to{transform:translate(90px,60px) scale(1.15)}}
+.hero:after{content:"";position:absolute;inset-inline:0;bottom:0;height:30%;background:linear-gradient(transparent,#0b0c10 90%);pointer-events:none}
+.hero-t{position:relative;z-index:2;text-align:center;max-width:900px}
+.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 60px rgba(125,227,255,.35);margin-bottom:22px}
+.term{font-family:ui-monospace,Menlo,monospace;color:var(--cy);font-size:15px;direction:ltr;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,6vw,72px);font-weight:700;text-wrap:balance}
+.hero .role{color:var(--cy);font-size:clamp(18px,2.2vw,24px);margin-top:10px}
+.hero p{color:#c3cad8;font-size:clamp(17px,2vw,21px);margin:18px auto 30px;max-width:640px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.marq{overflow:hidden;border-block:1px solid #1b1f2b;background:#0e1016;padding:16px 0;direction:ltr}
+.mt{display:flex;gap:46px;width:max-content;animation:mq 30s linear infinite;font-size:clamp(17px,2vw,22px);font-weight:500;color:#8a93a6;padding-inline-start:46px}
+.mt span:nth-child(3n){color:var(--cy)}.mt span:nth-child(3n+1){color:var(--pk)}.mt span:before{content:"✦";margin-inline-end:46px;color:#4f8cff}
+@keyframes mq{to{transform:translateX(-50%)}}
+section.s{padding:90px var(--pad) 20px;max-width:1280px;margin:auto}
+.eyebrow{color:var(--cy);letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:14px;direction:ltr;text-align:start}
+h2{font-size:clamp(30px,4vw,48px);font-weight:700;margin-bottom:14px}
+.sub{color:var(--mu);font-size:18px;max-width:680px;margin-bottom:36px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:30px}
+.fact{border:1px solid var(--ln);background:#10131b;border-radius:20px;padding:18px 20px}
+.fact small{color:var(--mu);display:block;font-size:14px}.fact b{font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card-s{position:relative;overflow:hidden;border-radius:28px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.card-s.wide{grid-column:1/3}
+.card-s:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.13),transparent 40%);animation:sweep 10s linear infinite;z-index:-1}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.card-s .ic{font-size:34px;font-weight:700;margin-bottom:auto;font-family:ui-monospace,monospace;direction:ltr}
+.card-s h3{font-size:24px}.card-s p{font-size:16px;color:rgba(255,255,255,.8)}
+.s1{background:linear-gradient(160deg,#0d8b86,#021c1d)}.s2{background:linear-gradient(160deg,#3a3fa8,#0b0c20)}.s3{background:linear-gradient(160deg,#8a3fa3,#1a0b24)}.s4{background:linear-gradient(160deg,#c24a2f,#2a0d12)}.s5{background:linear-gradient(160deg,#2f6fc2,#0a1a2a)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{border:1px solid var(--ln);background:#10131b;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#34406a}
+.tag{color:var(--pk);font-size:13px;letter-spacing:2px;text-transform:uppercase;direction:ltr;text-align:start}
+.card h3{font-size:24px}.card p{color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.chips span{padding:6px 14px;border-radius:30px;border:1px solid #2a3350;font-size:14px;color:#cdd6ea;background:rgba(79,140,255,.12)}
+.card .pill{align-self:flex-start;margin-top:auto}
+/* my work */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:34px}
+.work{border:1px solid var(--ln);background:#10131b;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.work:hover{transform:translateY(-5px);border-color:#34406a;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 45%,#000 15%,transparent 72%)}
+.cover svg,.cover .dom{position:relative;z-index:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}
+.cv1{background:radial-gradient(120% 120% at 25% 10%,#16305c,#080b14 72%)}
+.cv2{background:radial-gradient(120% 120% at 25% 10%,#3b1f4e,#0a0812 72%)}
+.cv3{background:radial-gradient(120% 120% at 25% 10%,#0b3b46,#050a10 72%)}
+.cv5{background:radial-gradient(120% 120% at 25% 10%,#17406b,#060b14 72%)}
+.cv4{background:radial-gradient(120% 120% at 25% 10%,#1c2540,#080a11 72%)}
+.live{position:absolute;inset-block-start:12px;inset-inline-start:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 11px;border-radius:30px;background:rgba(8,12,20,.72);border:1px solid rgba(141,255,176,.35);color:#8dffb0;backdrop-filter:blur(6px)}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#8dffb0;box-shadow:0 0 10px #8dffb0}
+.live.svc{color:var(--pk);border-color:rgba(255,154,213,.35)}
+.live.svc:before{background:var(--pk);box-shadow:0 0 10px var(--pk)}
+.dom{width:72px;height:110px;border-radius:13px;background:linear-gradient(160deg,#f7f2e8,#cdc5b6);display:flex;flex-direction:column;padding:7px;gap:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.dom b{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:7px}
+.dom i{width:11px;height:11px;border-radius:50%;background:#171b26}
+.wbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.wbody h3{font-size:22px}
+.wbody p{color:var(--mu);font-size:16px}
+.wbody .pill{align-self:flex-start;margin-top:auto}
+.work.svc{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.work.svc .cover{aspect-ratio:auto;flex:0 0 230px;width:230px}
+.work.svc .cover svg{width:118px}
+.work.svc .wbody{justify-content:center;gap:12px}
+@media(max-width:760px){.work.svc{flex-direction:column}.work.svc .cover{flex:none;width:auto;aspect-ratio:16/9}}
+/* certifications */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cert{border:1px solid var(--ln);background:#10131b;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.badge{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font-size:12px;text-align:center;line-height:1.3;color:var(--mu);border:1.5px dashed #3a4466;background:rgba(255,255,255,.03);overflow:hidden}
+.badge img{width:100%;height:100%;object-fit:cover}
+.cert h3{font-size:20px}.cert .iss{color:var(--cy);font-size:15px;direction:ltr;text-align:start}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mu);border-top:1px solid #1b1f2b;padding-top:10px;margin-top:auto}
+.st{display:inline-block;align-self:flex-start;font-size:12px;padding:4px 12px;border-radius:30px;font-weight:700}
+.st.plan{background:rgba(255,154,213,.14);color:var(--pk);border:1px solid rgba(255,154,213,.35)}
+.st.done{background:rgba(141,255,176,.14);color:#8dffb0;border:1px solid rgba(141,255,176,.4)}
+.cert a.v{color:var(--cy);font-size:14px}
+.cert .na{color:#6c7488;font-size:14px}
+.note{color:var(--mu);font-size:15px;margin-top:18px}
+.contact{text-align:center;padding:100px var(--pad) 60px}
+.contact p{color:var(--mu);font-size:19px;margin:0 auto 28px;max-width:560px}
+footer{border-top:1px solid #1b1f2b;text-align:center;color:#6c7488;padding:24px;font-size:14px}
+@media(max-width:760px){.nav nav{display:none}.bento{grid-template-columns:1fr}.card-s.wide{grid-column:auto}.nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+#gl3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+</style>
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="brand" href="#top">~/mohamed_</a>
+  <nav aria-label="Main"><a href="#about" data-i="n_about"></a><a href="#skills" data-i="n_skills"></a><a href="#works" data-i="n_works"></a><a href="#certs" data-i="n_certs"></a><a href="#contact" data-i="n_contact"></a></nav>
+  <div class="end"><button class="pill g small" id="lang" type="button" aria-label="Language"></button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+  <canvas id="gl3d" aria-hidden="true"></canvas>
+  
+  <div class="hero-t">
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="محمد إبراهيم / Mohamed Ibrahim" width="128" height="128">
+    <div class="term">$ whoami</div>
+    <h1 data-i="h1"></h1>
+    <div class="role" data-i="role"></div>
+    <p data-i="lead"></p>
+    <div class="btns"><a class="pill" href="https://wa.me/201080344893" data-i="cta1"></a><a class="pill g" href="#works" data-i="cta2"></a></div>
+  </div>
+</section>
+<div class="marq" aria-hidden="true"><div class="mt">
+  <span>Web</span><span>AI</span><span>Sales</span><span>Three.js</span><span>Marketing</span><span>Writing</span><span>Web</span><span>AI</span><span>Sales</span><span>Three.js</span><span>Marketing</span><span>Writing</span>
+  <span>Web</span><span>AI</span><span>Sales</span><span>Three.js</span><span>Marketing</span><span>Writing</span><span>Web</span><span>AI</span><span>Sales</span><span>Three.js</span><span>Marketing</span><span>Writing</span>
+</div></div>
+
+<section class="s" id="about">
+  <div class="eyebrow">01 / About</div>
+  <h2 data-i="about_h"></h2>
+  <p class="sub" data-i="about_p"></p>
+  <div class="facts">
+    <div class="fact"><small data-i="f1k"></small><b data-i="f1v"></b></div>
+    <div class="fact"><small data-i="f2k"></small><b data-i="f2v"></b></div>
+    <div class="fact"><small data-i="f3k"></small><b data-i="f3v"></b></div>
+    <div class="fact"><small data-i="f4k"></small><b data-i="f4v"></b></div>
+  </div>
+</section>
+
+<section class="s" id="skills">
+  <div class="eyebrow">02 / Skills</div>
+  <h2 data-i="skills_h"></h2>
+  <div class="bento" style="margin-top:30px">
+    <article class="card-s s1"><div class="ic">&lt;/&gt;</div><h3 data-i="k1t"></h3><p data-i="k1p"></p></article>
+    <article class="card-s s2"><div class="ic">AI</div><h3 data-i="k2t"></h3><p data-i="k2p"></p></article>
+    <article class="card-s s3"><div class="ic">$</div><h3 data-i="k3t"></h3><p data-i="k3p"></p></article>
+    <article class="card-s s4"><div class="ic">▶</div><h3 data-i="k4t"></h3><p data-i="k4p"></p></article>
+    <article class="card-s s5 wide"><div class="ic">✎</div><h3 data-i="k5t"></h3><p data-i="k5p"></p></article>
+  </div>
+</section>
+
+<section class="s" id="works">
+  <a id="projects"></a>
+  <div class="eyebrow">03 / My Work</div>
+  <h2 data-i="work_h"></h2>
+  <p class="sub" data-i="work_p"></p>
+  <div class="works">
+    <article class="work">
+      <div class="cover cv1"><span class="live" data-i="live"></span>
+        <svg width="132" height="118" viewBox="0 0 120 108" fill="none" aria-hidden="true">
+          <g fill="#7de3ff"><circle cx="60" cy="26" r="12"/><path d="M51 42h18l7 30H44z"/><rect x="34" y="76" width="52" height="10" rx="5"/><rect x="27" y="89" width="66" height="9" rx="4.5"/></g>
+          <g stroke="#7de3ff" stroke-opacity=".28" stroke-width="1.5"><path d="M4 96h112"/></g>
+        </svg>
+      </div>
+      <div class="wbody"><div class="tag" data-i="w1tag"></div><h3 data-i="w1t"></h3><p data-i="w1p"></p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="pill" href="/games/chess.html" data-i="w1cta"></a></div>
+    </article>
+    <article class="work">
+      <div class="cover cv2"><span class="live" data-i="live"></span>
+        <div class="dom" aria-hidden="true"><b><i></i><i></i><i></i></b><b><i></i><i></i></b></div>
+      </div>
+      <div class="wbody"><div class="tag" data-i="w2tag"></div><h3 data-i="w2t"></h3><p data-i="w2p"></p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="pill" href="/games/domino.html" data-i="w2cta"></a></div>
+    </article>
+    <article class="work">
+      <div class="cover cv3"><span class="live" data-i="live"></span>
+        <svg width="150" height="112" viewBox="0 0 150 112" fill="none" aria-hidden="true">
+          <path d="M16 112 60 6" stroke="#7de3ff" stroke-opacity=".5" stroke-width="3"/>
+          <path d="M134 112 90 6" stroke="#7de3ff" stroke-opacity=".5" stroke-width="3"/>
+          <path d="M43 112 70 6" stroke="#ff9ad5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="7 11"/>
+          <path d="M107 112 80 6" stroke="#ff9ad5" stroke-opacity=".3" stroke-width="2" stroke-dasharray="7 11"/>
+          <rect x="58" y="38" width="34" height="40" rx="9" fill="#7de3ff" fill-opacity=".16" stroke="#7de3ff" stroke-opacity=".8" stroke-width="2"/>
+          <rect x="65" y="47" width="20" height="12" rx="3" fill="#7de3ff" fill-opacity=".55"/>
+          <circle cx="65" cy="70" r="3.2" fill="#7de3ff"/><circle cx="85" cy="70" r="3.2" fill="#7de3ff"/>
+        </svg>
+      </div>
+      <div class="wbody"><div class="tag" data-i="w3tag"></div><h3>Metro Dash 3D</h3><p data-i="w3p"></p>
+        <div class="chips"><span>JavaScript</span><span>Three.js</span><span>WebAudio</span></div>
+        <a class="pill" href="/endless-runner/" data-i="w3cta"></a></div>
+    </article>
+    <article class="work">
+      <div class="cover cv5"><span class="live" data-i="live"></span>
+        <svg width="112" height="124" viewBox="0 0 112 124" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="100" height="116" rx="14" stroke="#7de3ff" stroke-opacity=".8" stroke-width="2.5" fill="#7de3ff" fill-opacity=".07"/>
+          <rect x="16" y="14" width="80" height="24" rx="6" fill="#7de3ff" fill-opacity=".5"/>
+          <g fill="#7de3ff" fill-opacity=".75"><rect x="16" y="50" width="16" height="14" rx="4"/><rect x="38" y="50" width="16" height="14" rx="4"/><rect x="60" y="50" width="16" height="14" rx="4"/><rect x="80" y="50" width="16" height="14" rx="4" fill="#ff9ad5"/>
+          <rect x="16" y="70" width="16" height="14" rx="4"/><rect x="38" y="70" width="16" height="14" rx="4"/><rect x="60" y="70" width="16" height="14" rx="4"/><rect x="80" y="70" width="16" height="14" rx="4" fill="#ff9ad5"/>
+          <rect x="16" y="90" width="16" height="14" rx="4"/><rect x="38" y="90" width="16" height="14" rx="4"/><rect x="60" y="90" width="16" height="14" rx="4"/><rect x="80" y="90" width="16" height="14" rx="4" fill="#fff"/></g>
+        </svg>
+      </div>
+      <div class="wbody"><div class="tag" data-i="w4tag"></div><h3 data-i="w4t"></h3><p data-i="w4p"></p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="pill" href="/calculator/" data-i="w4cta"></a></div>
+    </article>
+    <article class="work svc">
+      <div class="cover cv4"><span class="live svc" data-i="svc"></span>
+        <svg width="120" height="104" viewBox="0 0 120 104" fill="none" aria-hidden="true">
+          <rect x="8" y="14" width="104" height="76" rx="10" stroke="#ff9ad5" stroke-opacity=".75" stroke-width="2.5"/>
+          <path d="M8 34h104" stroke="#ff9ad5" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="22" cy="24" r="3.2" fill="#ff9ad5"/><circle cx="33" cy="24" r="3.2" fill="#ff9ad5" fill-opacity=".6"/><circle cx="44" cy="24" r="3.2" fill="#ff9ad5" fill-opacity=".35"/>
+          <path d="M26 50h44M26 64h30M26 78h38" stroke="#7de3ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wbody"><div class="tag" data-i="p2tag"></div><h3 data-i="p2t"></h3><p data-i="p2p"></p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a class="pill" href="https://wa.me/201080344893" data-i="p2cta"></a></div>
+    </article>
+  </div>
+  <p class="note"><a href="/games/" style="color:var(--cy)" data-i="work_more"></a></p>
+</section>
+
+<section class="s" id="certs">
+  <div class="eyebrow">04 / Certifications</div>
+  <h2 data-i="cert_h"></h2>
+  <p class="sub" data-i="cert_p"></p>
+  <div class="certs" id="certList"></div>
+  <p class="note" data-i="cert_note"></p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow" style="text-align:center">05 / Contact</div>
+  <h2 data-i="contact_h"></h2>
+  <p data-i="contact_p"></p>
+  <a class="pill" href="https://wa.me/201080344893" dir="ltr">WhatsApp · +20 108 034 4893</a>
+</section>
+</main>
+<footer>© <span id="yr"></span> Mohamed Ibrahim</footer>
+
+<script>
+/* To add a real certificate: set status to "done", fill date and verifyUrl, and put the badge image path in badge. */
+var CERTS=[
+ {name:{ar:"Inbound Marketing",en:"Inbound Marketing"},issuer:"HubSpot Academy",status:"plan",date:null,verifyUrl:null,badge:null},
+ {name:{ar:"Content Marketing",en:"Content Marketing"},issuer:"HubSpot Academy",status:"plan",date:null,verifyUrl:null,badge:null},
+ {name:{ar:"مكان لشهادتك القادمة",en:"Your next certificate"},issuer:"—",status:"plan",date:null,verifyUrl:null,badge:null}
+];
+var T={
+ar:{n_about:"نبذة",n_skills:"مهارات",n_projects:"مشاريع",n_certs:"شهادات",n_contact:"تواصل",
+h1:"أهلاً، أنا محمد إبراهيم",role:"طالب علوم حاسب · مطوّر مواقع وذكاء اصطناعي",
+lead:"بدرس علوم الحاسب، وبشتغل في المبيعات والتسويق وبناء المواقع، ومهتم بالذكاء الاصطناعي وتطوير تطبيقاته.",
+cta1:"كلمني على واتساب",cta2:"شوف شغلي",
+about_h:"نبذة عني",about_p:"أنا طالب علوم حاسب في الجامعة العربية المفتوحة، في السنة التالتة. عندي مهارات في المبيعات والتسويق، وبعمل مواقع شغل للشركات والموظفين. مهتم بالذكاء الاصطناعي وتطويره، وبعمل مونتاج خفيف وفوتوشوب، وبكتب كمان. بحب الطبيعة والهدوء والرياضة والجيم.",
+f1k:"الجامعة",f1v:"الجامعة العربية المفتوحة",f2k:"التخصص",f2v:"علوم الحاسب",f3k:"السنة",f3v:"تالتة",f4k:"بحب",f4v:"الطبيعة والهدوء · الرياضة والجيم",
+skills_h:"مهاراتي واهتماماتي",
+k1t:"مواقع الويب",k1p:"إنشاء مواقع عمل للشركات والموظفين",k2t:"الذكاء الاصطناعي",k2p:"مهتم بالذكاء الاصطناعي وتطوير تطبيقاته",k3t:"مبيعات وتسويق",k3p:"مبيعات وتسويق لأي منتج",k4t:"مونتاج وتصميم",k4p:"مونتاج خفيف وفوتوشوب",k5t:"الكتابة",k5p:"كتابة محتوى ونصوص",
+proj_h:"مشاريع",p1tag:"لعبة ثلاثية الأبعاد",p1p:"لعبة جري لا نهائية على سكة قطار: ثلاث حارات، قطارات متحركة، حواجز، عملات وقدرات، دورة ليل ونهار، ومهام. تشتغل على الموبايل والكمبيوتر.",p1cta:"العب اللعبة →",
+p2tag:"خدمة",p2t:"مواقع شغل للشركات والموظفين",p2p:"تصميم وبناء مواقع شخصية ومواقع أعمال بسيطة وواضحة، تشتغل على الموبايل.",p2cta:"اطلب موقعك →",
+n_works:"أعمالي",
+work_h:"أعمالي",work_p:"كل شغلي في مكان واحد: ألعاب وأدوات اتعملت من الصفر وشغالة دلوقتي على الموبايل والكمبيوتر.",
+work_more:"كل الألعاب في صفحة واحدة →",live:"متاح الآن",svc:"خدمة",
+w1tag:"لعبة استراتيجية",w1t:"شطرنج",w1p:"شطرنج كامل بقواعد رسمية، وعشر مستويات ذكاء اصطناعي كل واحد أصعب من اللي قبله. تكسب مستوى يفتح اللي بعده.",w1cta:"العب شطرنج →",
+w2tag:"لعبة أرقام",w2t:"دومينو",w2p:"دومينو دبل-ستة بقواعد رسمية وعشر مستويات. العب ضد الكمبيوتر، وكل مستوى تكسبه بيفتح اللي بعده.",w2cta:"العب دومينو →",
+w3tag:"لعبة ثلاثية الأبعاد",w3p:"لعبة جري لا نهائية على سكة قطار: ثلاث حارات، قطارات متحركة، حواجز، عملات وقدرات، دورة ليل ونهار، ومهام.",w3cta:"العب اللعبة →",
+w4tag:"أداة",w4t:"آلة حاسبة علمية",w4p:"جمع وطرح وضرب وقسمة، وأسس وجذور ولوغاريتمات ومثلثات بالدرجات أو الراديان، مع أقواس وسجل عمليات. بتشتغل على الموبايل والكيبورد.",w4cta:"افتح الآلة الحاسبة →",
+cert_h:"الشهادات والاعتمادات",cert_p:"هنا هتلاقي شهاداتي المعتمدة مع جهة الإصدار والتاريخ ورابط التحقق.",
+cert_note:"البطاقات المكتوب عليها «مخطط» هي أماكن محجوزة فقط. مفيش شهادة اتحصلت لسه، وهتتحدث كل بطاقة برابط التحقق الحقيقي أول ما الشهادة تتحصل.",
+st_plan:"مخطط، لسه ماتحصلتش",st_done:"معتمدة",badge_ph:"صورة الشهادة",issuer:"جهة الإصدار",date:"التاريخ",verify:"تحقق من الشهادة ↗",nodate:"التاريخ: بعد الإنجاز",
+contact_h:"تواصل معايا",contact_p:"أسهل طريقة واتساب. ابعتلي فكرتك ونتكلم.",toggle:"English"},
+en:{n_about:"About",n_skills:"Skills",n_projects:"Projects",n_certs:"Certifications",n_contact:"Contact",
+h1:"Hi, I'm Mohamed Ibrahim",role:"Computer Science student · Web & AI developer",
+lead:"I study computer science, work in sales, marketing and building websites, and I'm interested in AI and building AI applications.",
+cta1:"Message me on WhatsApp",cta2:"See my work",
+about_h:"About me",about_p:"I'm a third-year Computer Science student at the Arab Open University. I have skills in sales and marketing, and I build business and personal websites. I'm interested in AI and developing it, I do light video editing and Photoshop, and I write too. I like nature, calm, sports and the gym.",
+f1k:"University",f1v:"Arab Open University",f2k:"Major",f2v:"Computer Science",f3k:"Year",f3v:"Third",f4k:"I like",f4v:"Nature and calm · Sports and gym",
+skills_h:"Skills and interests",
+k1t:"Web development",k1p:"Building websites for businesses and professionals",k2t:"Artificial intelligence",k2p:"Interested in AI and building AI applications",k3t:"Sales and marketing",k3p:"Sales and marketing for any product",k4t:"Editing and design",k4p:"Light video editing and Photoshop",k5t:"Writing",k5p:"Content and copywriting",
+proj_h:"Projects",p1tag:"3D game",p1p:"An endless runner on train tracks: three lanes, moving trains, obstacles, coins and power-ups, a day and night cycle, and missions. Plays on mobile and desktop.",p1cta:"Play the game →",
+p2tag:"Service",p2t:"Websites for businesses and professionals",p2p:"Design and build of personal and simple, clear business websites that work on mobile.",p2cta:"Order your website →",
+n_works:"My work",
+work_h:"My work",work_p:"Everything I've built in one place: games and tools made from scratch, live now on mobile and desktop.",
+work_more:"All games in one page →",live:"Live",svc:"Service",
+w1tag:"Strategy game",w1t:"Chess",w1p:"Full chess with official rules and ten AI levels, each harder than the last. Beat a level to unlock the next.",w1cta:"Play chess →",
+w2tag:"Number game",w2t:"Dominoes",w2p:"Double-six dominoes with official rules and ten levels. Play against the computer and unlock a new level each time you win.",w2cta:"Play dominoes →",
+w3tag:"3D game",w3p:"An endless runner on train tracks: three lanes, moving trains, obstacles, coins and power-ups, a day and night cycle, and missions.",w3cta:"Play the game →",
+w4tag:"Tool",w4t:"Scientific Calculator",w4p:"Arithmetic, powers, roots, logarithms and trigonometry in degrees or radians, with parentheses and a calculation history. Works on mobile and keyboard.",w4cta:"Open the calculator →",
+cert_h:"Certifications",cert_p:"My earned certificates will appear here with issuer, date and a verification link.",
+cert_note:"Cards marked \"Planned\" are placeholders only. No certificate has been earned yet. Each card will be updated with its real verification link once the certificate is earned.",
+st_plan:"Planned, not earned yet",st_done:"Earned",badge_ph:"Badge image",issuer:"Issuer",date:"Date",verify:"Verify certificate ↗",nodate:"Date: after completion",
+contact_h:"Get in touch",contact_p:"WhatsApp is the easiest way. Send me your idea and we'll talk.",toggle:"العربية"}
+};
+var lang=(function(){try{return localStorage.getItem("lang")}catch(e){return null}})()||"ar";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var t=T[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t[el.getAttribute("data-i")]});
+ document.getElementById("lang").textContent=t.toggle;
+ document.getElementById("certList").innerHTML=CERTS.map(function(c){
+  var done=c.status==="done";
+  var badge=c.badge?'<img src="'+esc(c.badge)+'" alt="">':esc(t.badge_ph);
+  return '<article class="cert"><div class="badge">'+badge+'</div><span class="st '+(done?"done":"plan")+'">'+(done?t.st_done:t.st_plan)+'</span><h3>'+esc(c.name[lang])+'</h3><div class="iss">'+esc(c.issuer)+'</div><div class="meta"><span>'+(c.date?esc(t.date+": "+c.date):t.nodate)+'</span>'+(done&&c.verifyUrl?'<a class="v" href="'+esc(c.verifyUrl)+'" target="_blank" rel="noopener">'+t.verify+'</a>':'<span class="na">—</span>')+'</div></article>'}).join("");
+}
+document.getElementById("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(e){}render()});
+document.getElementById("yr").textContent=new Date().getFullYear();
+render();
+</script>
+<script type="module">
+const cv=document.getElementById("gl3d");
+try{
+const T=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+const hero=cv.parentElement,av=hero.querySelector(".avatar");
+const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,100);cam.position.z=6;
+const N=innerWidth<700?500:1100,p=new Float32Array(N*3);
+for(let i=0;i<N*3;i++)p[i]=(Math.random()-.5)*(i%3==2?10:24);
+const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(p,3));
+const stars=new T.Points(g,new T.PointsMaterial({color:0xbfd8ff,size:.035,transparent:true,opacity:.85}));sc.add(stars);
+const grp=new T.Group();sc.add(grp);
+const ico=new T.Mesh(new T.IcosahedronGeometry(1.9,1),new T.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.55}));
+const ico2=new T.Mesh(new T.IcosahedronGeometry(2.4,0),new T.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.3}));
+grp.add(ico,ico2);
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=hero.clientWidth,h=hero.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+size();addEventListener("resize",size);
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+function place(){const hb=hero.getBoundingClientRect(),ab=av.getBoundingClientRect();const cx=ab.left+ab.width/2-hb.left-hb.width/2,cy=ab.top+ab.height/2-hb.top-hb.height/2;const wh=2*Math.tan(25*Math.PI/180)*6,k=wh/hb.height;const s=Math.max(ab.width/220,.5)*(innerWidth<700?.75:1);grp.position.set(cx*k,-cy*k,0);grp.scale.setScalar(Math.min(s*1.15,1.4));}
+function loop(t){requestAnimationFrame(loop);if(!vis)return;place();const s=t/1000;if(!rm){ico.rotation.set(s*.25+my,s*.35+mx,0);ico2.rotation.set(-s*.15,-s*.2,s*.1);stars.rotation.y=s*.02+mx*.1;stars.rotation.x=my*.05;}r.render(sc,cam);}
+requestAnimationFrame(loop);
+}catch(e){cv.remove();console.warn("3D disabled",e)}
+</script>
+</body>
+</html>
