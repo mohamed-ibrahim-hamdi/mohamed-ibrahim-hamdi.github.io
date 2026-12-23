@@ -171,6 +171,7 @@ ar:{
  noKey:"مفيش مفتاح لـ{provider}. افتح الإعدادات وحط مفتاحك المجاني، أو هاته من هنا:",
  e401:"المفتاح مرفوض من {provider}. راجع المفتاح في الإعدادات.",
  e429:"وصلت لحد الباقة المجانية على {provider}. استنى دقيقة وجرب تاني، أو غيّر الموديل.",
+ eBusy:"الموديل على {provider} مشغول دلوقتي (طلب عالي). جرّب تاني بعد شوية أو غيّر الموديل.",
  eNetwork:"مش قادر أوصل لـ{provider}. يا إما النت قطع، أو المزوّد رافض الطلب من المتصفح (CORS).",
  eGeneric:"حصل خطأ: ",
  empty:"لسه مفيش رسائل.",
@@ -194,6 +195,7 @@ en:{
  noKey:"No key for {provider}. Open Settings and add your free key, or get one here:",
  e401:"{provider} rejected the key. Check it in Settings.",
  e429:"You hit {provider}'s free-tier limit. Wait a minute and retry, or switch models.",
+ eBusy:"The model on {provider} is busy right now (high demand). Retry in a moment or switch models.",
  eNetwork:"Could not reach {provider}. Either the connection dropped, or the provider refuses requests from the browser (CORS).",
  eGeneric:"Error: ",
  empty:"No messages yet.",
@@ -204,7 +206,7 @@ en:{
 
 var P={
  gemini:{name:"Google AI Studio",short:"Gemini",keyUrl:"https://aistudio.google.com/apikey",hint:"AIza…",
-  models:[{id:"gemini-2.5-flash",n:"Gemini 2.5 Flash"},{id:"gemini-2.5-flash-lite",n:"Gemini 2.5 Flash Lite"},{id:"gemini-2.0-flash",n:"Gemini 2.0 Flash"}],
+  models:[{id:"gemini-4-hydrogen",n:"Gemini 4 Hydrogen"},{id:"gemini-3.8-flash",n:"Gemini 3.8 Flash"},{id:"gemini-3.1-flash-lite",n:"Gemini 3.1 Flash Lite"}],
   req:function(model,key,msgs){
    return{url:"https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":streamGenerateContent?alt=sse&key="+encodeURIComponent(key),
     init:{method:"POST",headers:{"Content-Type":"application/json"},
@@ -233,7 +235,7 @@ if(!TX[lang])lang="ar";
 var keys={gemini:"",groq:"",openrouter:""};
 try{var ks=JSON.parse(localStorage.getItem("primoKeys")||"{}");for(var p in keys){if(typeof ks[p]==="string")keys[p]=ks[p]}}catch(e){}
 var msgs=[];try{var mh=JSON.parse(localStorage.getItem("primoChat")||"[]");if(Array.isArray(mh))msgs=mh.slice(-40)}catch(e){msgs=[]}
-var sel="gemini|gemini-2.5-flash";
+var sel="gemini|gemini-4-hydrogen";
 try{var sv=localStorage.getItem("primoModel");if(sv&&P[sv.split("|")[0]])sel=sv}catch(e){}
 var busy=false,ctrl=null;
 var T=function(){return TX[lang]};
@@ -344,6 +346,7 @@ function scrollDown(){logEl.scrollTop=logEl.scrollHeight}
 function apiErr(provider,status,msg){
  if(status===401||status===403)return T().e401.replace("{provider}",provider);
  if(status===429)return T().e429.replace("{provider}",provider);
+ if(status===503)return T().eBusy.replace("{provider}",provider);
  return T().eGeneric+esc(msg||("HTTP "+status));
 }
 function sendMsg(){
