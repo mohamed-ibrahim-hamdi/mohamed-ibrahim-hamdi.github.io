@@ -99,6 +99,8 @@ footer{padding:0 var(--pad) 16px;max-width:920px;margin:0 auto;width:100%;font-s
 .dlg-f .pill{min-height:42px;padding:0 18px}
 .pill.save{background:#fff;border-color:#fff;color:#111}
 @media(max-width:560px){
+ .sel{flex:1 1 100%}
+ .note{font-size:11px}
  .top .brand{display:none}
  main{padding:12px var(--pad) 10px;gap:10px}
  h1{font-size:19px}
@@ -157,9 +159,9 @@ var TX={
 ar:{
  back:"→ أعمالي", ttl:"مساعد بموديلات متعددة", ver:"النسخة الأولى v0.1",
  model:"الموديل", settings:"الإعدادات", clear:"مسح المحادثة",
- placeholder:"اكتب رسالتك… (Enter يرسل، Shift+Enter سطر جديد)",
+ placeholder:"اكتب رسالتك…",
  send:"إرسال", stop:"وقف", toggle:"English",
- note:"<b>مجاني بالكامل.</b> بيشتغل على الباقات المجانية للمزوّدين، ومحدوديتها اليومية بتتغير من وقت للتاني. مفاتيحك بتتخزن في المتصفح ده بس، ومفيش أي مفتاح جوه الصفحة.",
+ note:"<b>مجاني بالكامل.</b> بيشتغل على الباقات المجانية للمزوّدين، ومحدوديتها اليومية بتتغير من وقت للتاني. مفاتيحك بتتخزن في المتصفح ده بس، ومفيش أي مفتاح جوه الصفحة. Enter يرسل، Shift+Enter سطر جديد.",
  f1:"Primo AI · v0.1 — أول نسخة، مبنية على باقات مجانية.",
  f2:"مفاتيحك في متصفحك فقط.",
  emptyT:"ابدأ أول محادثة", emptyP:"اختار موديل من فوق، وحط مفتاحك المجاني من الإعدادات مرة واحدة. بعدها اسأل أي حاجة.",
@@ -181,9 +183,9 @@ ar:{
 en:{
  back:"← My work", ttl:"Multi-model assistant", ver:"First version v0.1",
  model:"Model", settings:"Settings", clear:"Clear chat",
- placeholder:"Type your message… (Enter sends, Shift+Enter for a new line)",
+ placeholder:"Type your message…",
  send:"Send", stop:"Stop", toggle:"العربية",
- note:"<b>Completely free.</b> It runs on the providers' free tiers, whose daily limits change over time. Your keys are stored in this browser only, and no key is shipped in the page.",
+ note:"<b>Completely free.</b> It runs on the providers' free tiers, whose daily limits change over time. Your keys are stored in this browser only, and no key is shipped in the page. Enter sends, Shift+Enter for a new line.",
  f1:"Primo AI · v0.1 — a first version, built on free tiers.",
  f2:"Your keys stay in your browser.",
  emptyT:"Start your first chat", emptyP:"Pick a model above and add your free key once in Settings. Then ask anything.",
@@ -273,7 +275,7 @@ function buildPicker(){
  ORDER.forEach(function(pid){
   var g=document.createElement("optgroup");g.label=P[pid].name;
   P[pid].models.forEach(function(m){
-   var o=document.createElement("option");o.value=pid+"|"+m.id;o.textContent=m.n+" · "+P[pid].short;
+   var o=document.createElement("option");o.value=pid+"|"+m.id;o.textContent=m.n;
    g.appendChild(o);
   });
   s.appendChild(g);
