@@ -961,7 +961,7 @@ window.YG = (function(){
 
   const S = {
     pid: null, name: '', room: null, isHost: false, state: null, offset: 0,
-    ref: null, round: null, myPick: null, qKey: null, closing: false, tick: null
+    ref: null, round: null, pick: null, qKey: null, closing: false, tick: null
   };
 
   const listeners = {};
@@ -1071,7 +1071,7 @@ window.YG = (function(){
   function attach(code, isHost){
     if(S.ref) S.ref.off();
     S.room = code; S.isHost = isHost; S.ref = db.ref('rooms/' + code);
-    S.myPick = null; S.qKey = null; S.round = null; S.closing = false;
+    S.pick = null; S.qKey = null; S.round = null; S.closing = false;
     sessionStorage.setItem('yg_room', code);
 
     // الحضور
@@ -1186,7 +1186,6 @@ window.YG = (function(){
     if(!st || st.phase !== 'question' || !st.q) return false;
     const durMs = st.q.dur*1000;
     if(now() > st.q.s + durMs) return false;
-    S.myPick = i;
     emit('pick', i);
     try{
       await S.ref.child('answers/'+st.q.idx+'/'+S.pid).set({ c: i, t: TS });
@@ -1209,7 +1208,7 @@ window.YG = (function(){
     }catch(e){}
     if(S.ref) S.ref.off();
     sessionStorage.removeItem('yg_room');
-    S.ref = null; S.room = null; S.state = null; S.round = null; S.myPick = null;
+    S.ref = null; S.room = null; S.state = null; S.round = null; S.pick = null;
   }
 
   async function updateCfg(patch){
@@ -1352,8 +1351,9 @@ window.YG = (function(){
   function renderQuestion(st){
     show('s-play');
     const q = st.q;
-    if(uiIdx !== q.idx){
-      uiIdx = q.idx; S.myPick = null;
+    if(uiIdx !== q.s){
+      uiIdx = q.s;
+      if(S.pick && S.pick.key !== q.s) S.pick = null;
       $('reveal-area').classList.add('hidden');
       $('reveal-area').style.display = 'none';
       $('qcat').textContent = (YG.CATS.find(c=>c.id === q.cat) || {name:''}).name;
@@ -1374,7 +1374,7 @@ window.YG = (function(){
     const answers = (st.answers && st.answers[q.idx]) || {};
     const total = Object.keys(players).length;
     const n = Object.keys(answers).length;
-    const mine = S.myPick !== null ? S.myPick : (answers[S.pid] ? answers[S.pid].c : null);
+    const mine = answers[S.pid] ? answers[S.pid].c : ((S.pick && S.pick.key === q.s) ? S.pick.c : null);
     if(mine !== null){
       [...$('opts').children].forEach(b=>{
         const i = +b.dataset.i;
@@ -1388,11 +1388,11 @@ window.YG = (function(){
     startTicker(st);
   }
   async function pick(i, el){
-    if(S.myPick !== null) return;
     const st = S.state;
     if(!st || st.phase !== 'question' || !st.q) return;
-    if(YG.now() > st.q.s + st.q.dur*1000) return;   // الوقت خلص
-    S.myPick = i;
+    if(S.pick && S.pick.key === st.q.s) return;      // جاوبت على السؤال ده
+    if(YG.now() > st.q.s + st.q.dur*1000) return;    // الوقت خلص
+    S.pick = { key: st.q.s, c: i };
     [...$('opts').children].forEach(b=>{
       const bi = +b.dataset.i;
       b.classList.toggle('picked', bi === i);
@@ -1431,7 +1431,7 @@ window.YG = (function(){
     const q = st.q, res = st.res || { a: -1, g: {} };
     const answers = (st.answers && st.answers[q.idx]) || {};
     const mineRaw = answers[S.pid] ? answers[S.pid].c : null;
-    const mine = mineRaw !== null ? mineRaw : S.myPick;
+    const mine = mineRaw !== null ? mineRaw : ((S.pick && S.pick.key === q.s) ? S.pick.c : null);
 
     [...$('opts').children].forEach(b=>{
       const i = +b.dataset.i;
@@ -1528,7 +1528,7 @@ window.YG = (function(){
     }
   }
   function goHome(){
-    stopTicker(); uiIdx = null; S.myPick = null;
+    stopTicker(); uiIdx = null; S.pick = null;
     $('room-chip').style.display = 'none';
     show('s-home');
   }
