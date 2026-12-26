@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>يلا جولة — لعبة أسئلة جماعية أونلاين</title>
+<meta name="description" content="يلا جولة: لعبة أسئلة وجولات جماعية تلعبوها مع بعض من موبايلاتكم. اعمل غرفة، ابعت الكود، والعبوا في نفس المكان أو كل واحد من بيته. مجانية ومن غير تحميل.">
+<meta name="theme-color" content="#0A0716">
+<meta property="og:title" content="يلا جولة — لعبة أسئلة جماعية">
+<meta property="og:description" content="اعمل غرفة، ابعت الكود، والعبوا مع بعض. كورة، دين، علوم، حساب ذهني، فوازير وأكتر.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C4DFF'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== يلا جولة — styles ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#0A0716; --bg2:#151030; --ink:#F6F3FF; --muted:#A79DC8;
+  --line:rgba(255,255,255,.10); --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.08);
+  --v1:#7C4DFF; --v2:#FF3D8B; --ok:#2EE59D; --bad:#FF4D6D; --gold:#FFC53D;
+  --o0:#FF5470; --o1:#4C8DFF; --o2:#FFB020; --o3:#20C97A;
+  --r:20px;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.85);
+}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:-20% -10% auto -10%; height:120vh; z-index:-2;
+  background:
+    radial-gradient(42% 34% at 78% 8%, rgba(124,77,255,.42), transparent 70%),
+    radial-gradient(40% 30% at 12% 0%, rgba(255,61,139,.30), transparent 70%),
+    radial-gradient(50% 40% at 50% 100%, rgba(46,229,157,.10), transparent 70%),
+    linear-gradient(180deg,#0D0820 0%, #0A0716 60%);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,1.5%,0) scale(1.06)}}
+@media (prefers-reduced-motion: reduce){ body::before{animation:none} }
+
+.app{min-height:100dvh; display:flex; flex-direction:column; max-width:760px; margin:0 auto; padding:14px 16px 22px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:34px}
+.brand{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif; font-weight:800; font-size:20px; letter-spacing:.2px;
+  background:linear-gradient(100deg,#fff 10%,#CDB9FF 45%,#FF9EC4 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.room-chip{display:none; align-items:center; gap:8px; font-size:13px; color:var(--muted);
+  border:1px solid var(--line); background:var(--card); padding:6px 10px; border-radius:999px}
+.room-chip b{color:var(--ink); letter-spacing:3px; font-size:14px; font-family:'Cairo',sans-serif}
+
+main{flex:1; display:flex; flex-direction:column; justify-content:center; padding:10px 0}
+.screen{display:none; flex-direction:column; gap:16px; animation:in .28s ease both}
+.screen.active{display:flex}
+@keyframes in{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+
+/* ---------- home ---------- */
+.hero{text-align:center; padding:6px 0 2px}
+.hero h1{
+  font-family:'Baloo Bhaijaan 2','Cairo',sans-serif; font-weight:800; margin:0; line-height:1.05;
+  font-size:clamp(46px,15vw,72px); letter-spacing:-1px;
+  background:linear-gradient(100deg,#FFFFFF 8%,#C9B4FF 42%,#FF9CC2 78%,#FFD9A8 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 12px 30px rgba(124,77,255,.45));
+}
+.hero .sub{color:var(--muted); font-size:15px; line-height:1.7; margin:8px auto 0; max-width:30ch}
+.dots{display:flex; gap:8px; justify-content:center; margin:14px 0 4px}
+.dots i{width:9px;height:9px;border-radius:50%;display:block;opacity:.9}
+.dots i:nth-child(1){background:var(--o0)} .dots i:nth-child(2){background:var(--o1)}
+.dots i:nth-child(3){background:var(--o2)} .dots i:nth-child(4){background:var(--o3)}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.label{font-size:13px; color:var(--muted); margin:0 0 8px}
+.input{
+  width:100%; height:56px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.06);
+  color:var(--ink); font-family:inherit; font-size:18px; font-weight:700; padding:0 16px; outline:none;
+  transition:border-color .15s, background .15s;
+}
+.input::placeholder{color:#7E749E; font-weight:600}
+.input:focus{border-color:rgba(124,77,255,.75); background:rgba(124,77,255,.10)}
+.input.code{text-align:center; letter-spacing:10px; font-size:24px; text-transform:uppercase; padding-left:20px}
+.row{display:flex; gap:10px}
+.row>*{flex:1}
+
+.btn{
+  appearance:none; border:0; cursor:pointer; font-family:inherit; font-weight:800; font-size:17px;
+  height:58px; border-radius:18px; color:var(--ink); background:var(--card2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; gap:8px; padding:0 18px;
+  transition:transform .12s ease, filter .15s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.975)}
+.btn[disabled]{opacity:.45; pointer-events:none}
+.btn.primary{
+  background:linear-gradient(100deg,var(--v1),#B44DFF 45%,var(--v2)); border:0;
+  box-shadow:0 14px 34px -12px rgba(124,77,255,.85), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn.gold{background:linear-gradient(100deg,#FFB020,#FFD86B); color:#2A1A00; border:0; box-shadow:0 14px 30px -14px rgba(255,176,32,.8)}
+.btn.ghost{background:transparent}
+.btn.small{height:46px; font-size:15px; border-radius:14px}
+.btn.wide{width:100%}
+.fineprint{color:#7E749E; font-size:12.5px; text-align:center; line-height:1.8; margin:0}
+.err{color:#FF8FA3; font-size:13.5px; text-align:center; min-height:18px; margin:0}
+
+/* ---------- lobby ---------- */
+.code-wrap{text-align:center}
+.code-wrap .label{margin-bottom:10px}
+.code-big{
+  display:inline-flex; gap:8px; direction:ltr; margin:2px auto 0; justify-content:center;
+}
+.code-big span{
+  width:46px; height:60px; display:flex; align-items:center; justify-content:center;
+  font-size:30px; font-weight:900; border-radius:14px; color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px -14px #000;
+}
+@media (max-width:360px){ .code-big span{width:40px;height:54px;font-size:26px} }
+.lobby-actions{display:flex; gap:10px}
+.players{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.player{
+  display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:16px;
+  background:var(--card); border:1px solid var(--line); font-weight:700; font-size:15px; min-width:0;
+  animation:in .3s ease both;
+}
+.player .av{
+  width:32px;height:32px;border-radius:50%; flex:0 0 32px; display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:14px; color:#12091F; background:linear-gradient(135deg,#CDB9FF,#FFB7D3);
+}
+.player .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.player.host .nm::after{content:" 👑"; font-size:12px}
+.player.off{opacity:.45}
+.section-title{font-size:13px; color:var(--muted); margin:2px 0 0; display:flex; justify-content:space-between; align-items:center}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  appearance:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:14px; color:var(--ink);
+  padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--line);
+  transition:all .14s ease; -webkit-tap-highlight-color:transparent;
+}
+.chip[aria-pressed="true"]{background:linear-gradient(100deg,rgba(124,77,255,.9),rgba(255,61,139,.85)); border-color:transparent; box-shadow:0 10px 22px -14px rgba(124,77,255,.9)}
+.chip[disabled]{opacity:.55; cursor:default}
+.seg{display:flex; gap:6px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px; padding:5px}
+.seg button{
+  flex:1; appearance:none; border:0; background:transparent; color:var(--muted); font-family:inherit; font-weight:800;
+  font-size:15px; padding:9px 0; border-radius:10px; cursor:pointer; transition:.15s;
+}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.14); color:#fff}
+.seg[disabled]{opacity:.5}
+.setting{display:flex; flex-direction:column; gap:7px}
+.setting .k{font-size:12.5px; color:var(--muted)}
+
+/* ---------- question ---------- */
+.qhead{display:flex; align-items:center; gap:12px}
+.qmeta{flex:1; min-width:0}
+.qmeta .cat{font-size:12.5px; color:#CDB9FF; font-weight:700; letter-spacing:.2px}
+.qmeta .idx{font-size:12.5px; color:var(--muted)}
+.bar{height:7px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; margin-top:9px}
+.bar i{display:block; height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,var(--ok),#9BE870); transform-origin:right; transition:transform .25s linear}
+.timer{
+  position:relative; width:58px; height:58px; flex:0 0 58px; display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:19px;
+}
+.timer svg{position:absolute; inset:0; transform:rotate(-90deg)}
+.timer circle{fill:none; stroke-width:5; stroke-linecap:round}
+.timer .track{stroke:rgba(255,255,255,.12)}
+.timer .prog{stroke:var(--ok); transition:stroke-dashoffset .25s linear, stroke .3s}
+.timer.warn .prog{stroke:var(--gold)}
+.timer.danger .prog{stroke:var(--bad)}
+.timer.danger{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+.qtext{
+  font-size:clamp(20px,5.4vw,27px); font-weight:800; line-height:1.55; margin:4px 0 2px;
+  text-wrap:balance;
+}
+.options{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:560px){ .options{grid-template-columns:1fr 1fr} }
+.opt{
+  appearance:none; cursor:pointer; font-family:inherit; text-align:right; color:#fff; font-weight:800;
+  font-size:17.5px; line-height:1.45; padding:16px 16px; border-radius:18px; border:1px solid rgba(255,255,255,.14);
+  display:flex; align-items:center; gap:12px; min-height:64px; position:relative; overflow:hidden;
+  transition:transform .12s ease, opacity .2s ease, box-shadow .2s ease, border-color .2s;
+  -webkit-tap-highlight-color:transparent; box-shadow:0 12px 26px -18px #000;
+}
+.opt .shape{flex:0 0 30px; height:30px; display:flex; align-items:center; justify-content:center; font-size:15px; opacity:.95}
+.opt .txt{flex:1}
+.opt[data-i="0"]{background:linear-gradient(160deg,#FF5470,#D93A57)}
+.opt[data-i="1"]{background:linear-gradient(160deg,#4C8DFF,#2F63C8)}
+.opt[data-i="2"]{background:linear-gradient(160deg,#FFB020,#E08A00)}
+.opt[data-i="3"]{background:linear-gradient(160deg,#20C97A,#0E9C59)}
+.opt:active{transform:scale(.98)}
+.opt.picked{border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.9), 0 16px 30px -16px #000}
+.opt.dim{opacity:.42}
+.opt.correct{background:linear-gradient(160deg,#2EE59D,#0FAE74)!important; box-shadow:0 0 0 3px rgba(46,229,157,.5), 0 16px 34px -16px #0FAE74; animation:pop .35s ease}
+.opt.wrong{background:linear-gradient(160deg,#6E2A3C,#4B1C2A)!important; opacity:.95; box-shadow:inset 0 0 0 2px rgba(255,77,109,.7)}
+.opt.locked{pointer-events:none}
+.opt .mark{font-size:20px; width:24px; text-align:center}
+@keyframes pop{0%{transform:scale(1)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+.answered-note{display:flex; align-items:center; justify-content:center; gap:8px; color:var(--muted); font-size:14px; min-height:22px}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); font-size:13px; font-weight:700; color:var(--ink)}
+
+/* reveal banner */
+.reveal-top{display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius:18px; border:1px solid var(--line); background:var(--card)}
+.reveal-top .big{font-size:26px; font-weight:900}
+.reveal-top .sub{font-size:13.5px; color:var(--muted)}
+.reveal-top.good{background:linear-gradient(100deg,rgba(46,229,157,.18),rgba(46,229,157,.06)); border-color:rgba(46,229,157,.4)}
+.reveal-top.bad{background:linear-gradient(100deg,rgba(255,77,109,.16),rgba(255,77,109,.05)); border-color:rgba(255,77,109,.35)}
+.reveal-top.none{background:var(--card)}
+
+.board{display:flex; flex-direction:column; gap:7px}
+.brow{display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid transparent; font-size:15px}
+.brow.me{background:linear-gradient(100deg,rgba(124,77,255,.22),rgba(255,61,139,.12)); border-color:rgba(124,77,255,.45)}
+.brow .pos{width:22px; text-align:center; font-weight:900; color:var(--muted); font-size:14px}
+.brow .nm{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700}
+.brow .pts{font-weight:900; color:#DCCBFF}
+.brow .gain{font-size:12.5px; font-weight:800; color:var(--ok); min-width:44px; text-align:left}
+
+/* ---------- final ---------- */
+.podium{display:grid; grid-template-columns:1fr 1.15fr 1fr; align-items:end; gap:8px; margin:6px 0 4px}
+.pod{display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; min-width:0}
+.pod .who{font-weight:800; font-size:14px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pod .sc{font-size:12.5px; color:var(--muted)}
+.pod .base{
+  width:100%; border-radius:14px 14px 0 0; display:flex; align-items:flex-start; justify-content:center;
+  padding-top:8px; font-size:22px; font-weight:900; color:#12091F;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.pod.p1 .base{height:104px; background:linear-gradient(180deg,#FFE08A,#FFB020)}
+.pod.p2 .base{height:78px; background:linear-gradient(180deg,#E6E9F5,#B9C1DA)}
+.pod.p3 .base{height:62px; background:linear-gradient(180deg,#F2C08A,#CE8B4E)}
+.pod .crown{font-size:20px; height:22px}
+
+.overlay{
+  position:fixed; inset:0; background:rgba(8,5,18,.82); backdrop-filter:blur(6px); z-index:50;
+  display:none; align-items:center; justify-content:center; padding:22px;
+}
+.overlay.show{display:flex}
+.overlay .box{max-width:380px; width:100%; background:var(--bg2); border:1px solid var(--line); border-radius:22px; padding:22px; text-align:center; box-shadow:var(--shadow)}
+.overlay h3{margin:0 0 8px; font-size:20px}
+.overlay p{margin:0 0 16px; color:var(--muted); font-size:14.5px; line-height:1.7}
+
+.toast{
+  position:fixed; inset-inline:0; bottom:22px; margin:auto; width:max-content; max-width:90vw;
+  background:rgba(20,14,40,.95); border:1px solid var(--line); color:var(--ink); font-size:14px; font-weight:700;
+  padding:11px 18px; border-radius:999px; opacity:0; transform:translateY(10px); transition:.25s; z-index:60; pointer-events:none;
+}
+.toast.show{opacity:1; transform:none}
+.hidden{display:none!important}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.footer{margin-top:12px; text-align:center}
+.footer a{color:#8E82B4; font-size:12.5px; text-decoration:none}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="brand">يلا جولة</span>
+    <span class="room-chip" id="room-chip">كود <b id="chip-code">—</b></span>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="screen active" id="s-home">
+      <div class="hero">
+        <h1>يلا جولة</h1>
+        <p class="sub">لعبة أسئلة تعملوها مع بعض من موبايلاتكم. اعمل غرفة، ابعت الكود لأصحابك، والعبوا.</p>
+        <div class="dots"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="card">
+        <p class="label">اسمك في اللعبة</p>
+        <input class="input" id="name" maxlength="14" placeholder="اكتب اسمك" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn primary wide" id="btn-create" style="margin-top:12px">اعمل غرفة جديدة</button>
+        <div class="row" style="margin-top:10px">
+          <input class="input code" id="code" maxlength="5" placeholder="الكود" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+          <button class="btn" id="btn-join" style="flex:0 0 33%">دخول</button>
+        </div>
+        <p class="err" id="home-err"></p>
+      </div>
+
+      <p class="fineprint">مجاني · من غير تحميل · من غير حساب<br>افتح اللينك من موبايل أي حد وادخل بالكود</p>
+    </section>
+
+    <!-- ============ LOBBY ============ -->
+    <section class="screen" id="s-lobby">
+      <div class="card code-wrap">
+        <p class="label">كود الغرفة — قوله لأصحابك أو ابعتلهم اللينك</p>
+        <div class="code-big" id="codebig"></div>
+        <div class="lobby-actions" style="margin-top:14px">
+          <button class="btn small" id="btn-copy">انسخ الكود</button>
+          <button class="btn small" id="btn-share">شير اللينك</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>اللاعبين (<b id="pcount">0</b>)</span><span id="lobby-status">مستنيين الباقي…</span></div>
+        <div class="players" id="players" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card" id="settings-card">
+        <p class="label">الفئات</p>
+        <div class="chips" id="cats"></div>
+        <div class="setting" style="margin-top:14px">
+          <span class="k">عدد الأسئلة</span>
+          <div class="seg" id="seg-count"></div>
+        </div>
+        <div class="setting" style="margin-top:12px">
+          <span class="k">وقت السؤال</span>
+          <div class="seg" id="seg-time"></div>
+        </div>
+      </div>
+
+      <button class="btn primary wide" id="btn-start">ابدأ اللعبة</button>
+      <button class="btn ghost wide small" id="btn-leave">خروج من الغرفة</button>
+    </section>
+
+    <!-- ============ PLAY ============ -->
+    <section class="screen" id="s-play">
+      <div class="card flat" style="padding:13px 15px">
+        <div class="qhead">
+          <div class="timer" id="timer">
+            <svg viewBox="0 0 58 58"><circle class="track" cx="29" cy="29" r="25"></circle><circle class="prog" id="tprog" cx="29" cy="29" r="25" stroke-dasharray="157.1" stroke-dashoffset="0"></circle></svg>
+            <span id="tsec">20</span>
+          </div>
+          <div class="qmeta">
+            <div class="cat" id="qcat">—</div>
+            <div class="idx" id="qidx">—</div>
+            <div class="bar"><i id="qbar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qtext" id="qtext"></div>
+      <div class="options" id="opts"></div>
+      <div class="answered-note" id="note"></div>
+
+      <div id="reveal-area" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+        <div class="reveal-top" id="rtop"></div>
+        <div class="board" id="rboard"></div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL ============ -->
+    <section class="screen" id="s-final">
+      <div style="text-align:center">
+        <div style="font-size:13px;color:var(--muted)">خلصت الجولة</div>
+        <h2 style="margin:6px 0 0;font-size:26px;font-weight:900">النتيجة النهائية</h2>
+      </div>
+      <div class="podium" id="podium"></div>
+      <div class="card flat" style="padding:12px"><div class="board" id="finalboard"></div></div>
+      <button class="btn primary wide" id="btn-again">جولة تانية في نفس الغرفة</button>
+      <button class="btn ghost wide small" id="btn-exit">خروج</button>
+    </section>
+  </main>
+
+  <div class="footer"><a href="https://mohamed-ibrahim-hamdi.github.io/" target="_blank" rel="noopener">يلا جولة</a></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="box">
+    <h3 id="ov-title">—</h3>
+    <p id="ov-text">—</p>
+    <button class="btn primary wide" id="ov-btn">تمام</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+/* فئات اللعبة */
+window.YG_CATS = [
+  { id:'football',  name:'كورة القدم',   emoji:'⚽' },
+  { id:'sports',    name:'رياضة',        emoji:'🏅' },
+  { id:'religion',  name:'دين',          emoji:'🕌' },
+  { id:'science',   name:'علوم',         emoji:'🔬' },
+  { id:'math',      name:'حساب ذهني',    emoji:'🧮' },
+  { id:'iq',        name:'ذكاء',         emoji:'🧠' },
+  { id:'riddles',   name:'فوازير',       emoji:'🧩' },
+  { id:'general',   name:'تجميعة',       emoji:'💡' },
+  { id:'geography', name:'جغرافيا',      emoji:'🌍' },
+  { id:'history',   name:'تاريخ',        emoji:'🏛️' },
+  { id:'tech',      name:'تكنولوجيا',    emoji:'💻' },
+  { id:'arabic',    name:'لغة عربية',    emoji:'📖' },
+  { id:'movies',    name:'أفلام ومسلسلات', emoji:'🎬' }
+];
+window.YG_BANK = window.YG_BANK || {};
+
+window.YG_BANK.football = [
+  {q:'كام لاعب في فريق كرة القدم جوه الملعب؟', o:['11','10','12','9'], a:0, d:1},
+  {q:'مدة الماتش الرسمي كام دقيقة من غير الوقت الإضافي؟', o:['90 دقيقة','80 دقيقة','100 دقيقة','60 دقيقة'], a:0, d:1},
+  {q:'مين كسب كأس العالم 2022؟', o:['الأرجنتين','فرنسا','البرازيل','ألمانيا'], a:0, d:1},
+  {q:'مين كسب كأس العالم 2018؟', o:['فرنسا','كرواتيا','بلجيكا','إنجلترا'], a:0, d:1},
+  {q:'مين كسب كأس العالم 2010؟', o:['إسبانيا','هولندا','ألمانيا','أوروجواي'], a:0, d:2},
+  {q:'مين كسب كأس العالم 2014؟', o:['ألمانيا','الأرجنتين','البرازيل','هولندا'], a:0, d:2},
+  {q:'أنهي منتخب كسب كأس العالم أكتر مرة في التاريخ؟', o:['البرازيل','ألمانيا','إيطاليا','الأرجنتين'], a:0, d:2},
+  {q:'أنهي دولة استضافت كأس العالم 2022؟', o:['قطر','روسيا','الإمارات','السعودية'], a:0, d:1},
+  {q:'مين أكتر لاعب سجل أهداف في تاريخ كأس العالم؟', o:['ميروسلاف كلوزه','رونالدو البرازيلي','بيليه','ليونيل ميسي'], a:0, d:3},
+  {q:'أنهي نادي كسب دوري أبطال أوروبا أكتر مرة؟', o:['ريال مدريد','ميلان','بايرن ميونخ','ليفربول'], a:0, d:2},
+  {q:'الكرة الذهبية بتتدي لكلاعب إيه؟', o:['أفضل لاعب في العالم','أفضل هداف','أفضل حارس','أفضل مدرب'], a:0, d:1},
+  {q:'منتخب إيه اللي وصل نصف نهائي كأس العالم 2022 من أفريقيا؟', o:['المغرب','السنغال','الكاميرون','غانا'], a:0, d:3},
+  {q:'مين معروف بلقب «الفرعون المصري»؟', o:['محمد صلاح','محمد أبو تريكة','أحمد حسن','حسام حسن'], a:0, d:1},
+  {q:'محمد صلاح مركزه الأساسي إيه؟', o:['جناح','حارس مرمى','قلب دفاع','وسط مدافع'], a:0, d:2},
+  {q:'الكارت الأحمر في الكورة معناه إيه؟', o:['طرد من الملعب','إنذار','إيقاف الماتش','خصم نقطة'], a:0, d:1},
+  {q:'اسم البطولة الأوروبية الكبيرة للأندية إيه؟', o:['دوري أبطال أوروبا','الدوري الأوروبي','كأس العالم للأندية','السوبر الأوروبي'], a:0, d:2},
+  {q:'الماتش بيتقسم لكام شوط؟', o:['شوطين','تلات أشواط','أربع أشواط','شوط واحد'], a:0, d:1},
+  {q:'ضربة الجزاء بتتنفذ من مسافة كام متر من الجون؟', o:['11 متر','9 متر','12 متر','15 متر'], a:0, d:2},
+  {q:'أنهي منتخب معروف بلقب «المانشافت»؟', o:['ألمانيا','هولندا','إيطاليا','فرنسا'], a:0, d:3},
+  {q:'أنهي منتخب معروف بلقب «الطليان»؟', o:['إيطاليا','إسبانيا','البرتغال','أوروجواي'], a:0, d:2},
+  {q:'أنهي منتخب معروف بلقب «السامبا»؟', o:['البرازيل','الأرجنتين','المكسيك','كولومبيا'], a:0, d:1},
+  {q:'ملعب ريال مدريد اسمه إيه؟', o:['سانتياجو برنابيو','كامب نو','أولد ترافورد','سان سيرو'], a:0, d:2},
+  {q:'ملعب برشلونة اسمه إيه؟', o:['كامب نو','سانتياجو برنابيو','سان سيرو','أنفيلد'], a:0, d:2},
+  {q:'أنهي نادي إنجليزي معروف بلقب «الشياطين الحمر»؟', o:['مانشستر يونايتد','ليفربول','آرسنال','تشيلسي'], a:0, d:2},
+  {q:'أنهي نادي مصري معروف بلقب «القلعة الحمراء»؟', o:['الأهلي','الزمالك','الإسماعيلي','المصري'], a:0, d:2},
+  {q:'أنهي نادي مصري كسب دوري أبطال أفريقيا أكتر مرة؟', o:['الأهلي','الزمالك','الإسماعيلي','المصري'], a:0, d:2},
+  {q:'حارس المرمى مسموح له يمسك الكورة بإيده فين؟', o:['منطقة الجزاء بس','أي مكان في الملعب','نص الملعب','بره الملعب'], a:0, d:2},
+  {q:'كلمة «أوفسايد» معناها إيه؟', o:['تسلل','خطأ','ركنية','رمية تماس'], a:0, d:1},
+  {q:'كام فريق بيهبط من الدوري الإنجليزي الممتاز كل موسم؟', o:['3 فرق','2 فرق','4 فرق','5 فرق'], a:0, d:3},
+  {q:'مين سجل «هدف القرن» في نهائي كأس العالم 1986؟', o:['دييجو مارادونا','بيليه','زين الدين زيدان','رونالدينيو'], a:0, d:3},
+  {q:'زيدان اطرد في نهائي كأس العالم سنة كام؟', o:['2006','2002','1998','2010'], a:0, d:3},
+  {q:'كأس العالم بتتقام كل كام سنة؟', o:['4 سنين','سنتين','5 سنين','3 سنين'], a:0, d:1},
+  {q:'مين كان هداف كأس العالم 2022؟', o:['كيليان مبابي','ليونيل ميسي','جوليان ألفاريز','أوليفييه جيرو'], a:0, d:3},
+  {q:'منتخب المغرب لقبه إيه؟', o:['أسود الأطلس','الفراعنة','نسور قرطاج','محاربو الصحراء'], a:0, d:2},
+  {q:'منتخب مصر لقبه إيه؟', o:['الفراعنة','أسود الأطلس','نسور قرطاج','الفهود'], a:0, d:1},
+  {q:'منتخب تونس لقبه إيه؟', o:['نسور قرطاج','الفراعنة','أسود الأطلس','الفهود'], a:0, d:3},
+  {q:'البرازيل كسبت كأس العالم كام مرة؟', o:['5 مرات','4 مرات','3 مرات','6 مرات'], a:0, d:3},
+  {q:'أنهي دولة استضافت أول كأس عالم في التاريخ؟', o:['أوروجواي','البرازيل','إيطاليا','فرنسا'], a:0, d:3},
+  {q:'محمد صلاح لعب في أنهي نادي إنجليزي غير ليفربول؟', o:['تشيلسي','آرسنال','مانشستر سيتي','توتنهام'], a:0, d:3},
+  {q:'محمد النني لعب في أنهي نادي إنجليزي؟', o:['آرسنال','تشيلسي','ليفربول','إيفرتون'], a:0, d:3}
+];
+
+window.YG_BANK.sports = [
+  {q:'كام لاعب في فريق كرة السلة جوه الملعب؟', o:['5','6','7','4'], a:0, d:1},
+  {q:'كام لاعب في فريق الكرة الطائرة جوه الملعب؟', o:['6','5','7','9'], a:0, d:2},
+  {q:'كام لاعب في فريق كرة اليد جوه الملعب؟', o:['7','6','5','9'], a:0, d:2},
+  {q:'ماراثون الجري مسافته كام كيلومتر؟', o:['42.195 كم','40 كم','21 كم','50 كم'], a:0, d:2},
+  {q:'الألعاب الأولمبية بتتقام كل كام سنة؟', o:['4 سنين','سنتين','3 سنين','5 سنين'], a:0, d:1},
+  {q:'الشطرنج: كام قطعة مع كل لاعب في بداية المباراة؟', o:['16','15','18','20'], a:0, d:2},
+  {q:'الملاكمة: كام جولة في مباريات البطولات الكبيرة؟', o:['12','10','15','8'], a:0, d:3},
+  {q:'التنس: كام بطولة من بطولات «جراند سلام»؟', o:['4','3','5','6'], a:0, d:2},
+  {q:'كام لاعب في فريق البيسبول جوه الملعب؟', o:['9','11','7','8'], a:0, d:3},
+  {q:'ارتفاع سلة كرة السلة عن الأرض كام متر تقريبًا؟', o:['3.05 متر','2.5 متر','3.5 متر','4 متر'], a:0, d:3},
+  {q:'يوسين بولت رقمه القياسي في 100 متر كام ثانية؟', o:['9.58','9.72','9.85','9.43'], a:0, d:3},
+  {q:'مباراة كرة السلة في الدوري الأمريكي بتتقسم لكام ربع؟', o:['4','2','3','5'], a:0, d:2},
+  {q:'الجولف: الملعب الكامل فيه كام حفرة؟', o:['18','9','20','12'], a:0, d:3},
+  {q:'طول حوض السباحة الأولمبي كام متر؟', o:['50 متر','25 متر','100 متر','40 متر'], a:0, d:2},
+  {q:'كرة الماء: كام لاعب في الفريق جوه الماء؟', o:['7','6','5','9'], a:0, d:3},
+  {q:'الرجبى (اتحاد الرجبى): كام لاعب في الفريق؟', o:['15','11','13','9'], a:0, d:3},
+  {q:'الهوكي: كام لاعب في الفريق جوه الملعب؟', o:['11','9','7','13'], a:0, d:3},
+  {q:'كرة القدم الأمريكية: كام لاعب لكل فريق على الملعب؟', o:['11','9','12','15'], a:0, d:3},
+  {q:'ربع المباراة في دوري السلة الأمريكي NBA كام دقيقة؟', o:['12 دقيقة','10 دقايق','15 دقيقة','8 دقايق'], a:0, d:3},
+  {q:'التنس: مباريات الرجال في البطولات الكبرى بتلعب كام مجموعة كحد أقصى؟', o:['5','3','4','7'], a:0, d:3},
+  {q:'«الأس» في التنس معناها إيه؟', o:['إرسال اللاعب مش بيرد عليه','خطأ مزدوج','نقطة إضافية','تغيير الملعب'], a:0, d:3},
+  {q:'مايكل فيلبس بطل في أنهي رياضة؟', o:['السباحة','الجري','الجمباز','التنس'], a:0, d:2},
+  {q:'محمد علي كلاي كان بطل في إيه؟', o:['الملاكمة','المصارعة','رفع الأثقال','الكاراتيه'], a:0, d:1},
+  {q:'روجر فيدرر بطل في أنهي رياضة؟', o:['التنس','الجولف','تنس الطاولة','الاسكواش'], a:0, d:2},
+  {q:'الأولمبياد البارالمبية مخصصة لمين؟', o:['الرياضيين من أصحاب الهمم','الرياضيين تحت 18 سنة','الرياضيين الهواة','الرياضيين المحترفين'], a:0, d:2},
+  {q:'سباق الماراثون اسمه جاي من مدينة في؟', o:['اليونان','إيطاليا','فرنسا','مصر'], a:0, d:3},
+  {q:'البلياردو: كام كرة ملونة في اللعبة القياسية؟', o:['15','10','12','20'], a:0, d:3},
+  {q:'الرمية من بره القوس في كرة السلة بتساوي كام نقطة؟', o:['3','2','1','4'], a:0, d:1},
+  {q:'الكرة الطائرة: كام لمسة مسموح لكل فريق قبل ما يرجع الكورة؟', o:['3','2','4','5'], a:0, d:3},
+  {q:'رفع الأثقال في الأولمبياد فيه نوعين من الرفع، واحد منهم إيه؟', o:['الخطف','السحب','الدفع بالرجل','القرفصاء'], a:0, d:3},
+  {q:'الجمباز الفني للرجال فيه كام جهاز؟', o:['6','4','8','5'], a:0, d:3},
+  {q:'أشهر بطولة كرة سلة في العالم للأندية المحترفة اسمها؟', o:['NBA','NFL','NHL','MLB'], a:0, d:1},
+  {q:'الفورمولا 1: كل فريق بينزل بكام عربية في السباق؟', o:['2','1','3','4'], a:0, d:3},
+  {q:'التايكوندو رياضة أصلها من؟', o:['كوريا','اليابان','الصين','تايلاند'], a:0, d:3},
+  {q:'الجودو رياضة أصلها من؟', o:['اليابان','كوريا','الصين','البرازيل'], a:0, d:2},
+  {q:'الكاراتيه أصلها من؟', o:['اليابان','الصين','كوريا','فيتنام'], a:0, d:2},
+  {q:'في سباق 110 متر حواجز، الرياضي بيعدي كام حاجز؟', o:['10','8','12','15'], a:0, d:3},
+  {q:'السباحة الحرة في المسابقات اسمها كده، لكن أشهر أسلوب فيها إيه؟', o:['الزحف على البطن','الظهر','الصدر','الفراشة'], a:0, d:3},
+  {q:'بطولة ويمبلدون في التنس بتتلعب على أرض إيه؟', o:['نجيلة','طين','أرض صلبة','سجاد'], a:0, d:3},
+  {q:'كأس ديفيز في التنس بتتنافس عليه المنتخبات ولا الأفراد؟', o:['المنتخبات','الأفراد','الأندية','المدربين'], a:0, d:3}
+];
+
+window.YG_BANK.religion = [
+  {q:'كام ركن من أركان الإسلام؟', o:['5','4','6','3'], a:0, d:1},
+  {q:'كام ركن من أركان الإيمان؟', o:['6','5','7','4'], a:0, d:2},
+  {q:'كام جزء في القرآن الكريم؟', o:['30','20','60','40'], a:0, d:1},
+  {q:'كام سورة في القرآن الكريم؟', o:['114','100','120','99'], a:0, d:1},
+  {q:'أول سورة في المصحف إيه؟', o:['الفاتحة','البقرة','الإخلاص','الناس'], a:0, d:1},
+  {q:'أطول سورة في القرآن إيه؟', o:['البقرة','آل عمران','النساء','المائدة'], a:0, d:2},
+  {q:'كام آية في سورة الفاتحة؟', o:['7','5','6','9'], a:0, d:2},
+  {q:'مين أول نبي؟', o:['آدم','نوح','إبراهيم','موسى'], a:0, d:1},
+  {q:'مين النبي الملقب بـ«أبو الأنبياء»؟', o:['إبراهيم','نوح','يعقوب','إسماعيل'], a:0, d:2},
+  {q:'كام صلاة مفروضة في اليوم؟', o:['5','3','4','6'], a:0, d:1},
+  {q:'شهر الصيام في الإسلام إيه؟', o:['رمضان','شعبان','رجب','ذو الحجة'], a:0, d:1},
+  {q:'شهر رمضان بيكون كام يوم؟', o:['29 أو 30 يوم','28 يوم','31 يوم','27 يوم'], a:0, d:2},
+  {q:'المسجد الحرام موجود في أنهي مدينة؟', o:['مكة','المدينة','القدس','الطائف'], a:0, d:1},
+  {q:'القبلة الأولى للمسلمين كانت فين؟', o:['بيت المقدس','الكعبة','المسجد النبوي','قباء'], a:0, d:3},
+  {q:'كام مرة بنطوف حول الكعبة في الطواف؟', o:['7','5','3','9'], a:0, d:2},
+  {q:'الحج بيتم في شهر إيه؟', o:['ذو الحجة','رمضان','محرم','شوال'], a:0, d:2},
+  {q:'كام شهر حرام في السنة؟', o:['4','3','5','2'], a:0, d:3},
+  {q:'مين أول من أذن في الإسلام؟', o:['بلال بن رباح','عمر بن الخطاب','أبو بكر','علي بن أبي طالب'], a:0, d:2},
+  {q:'مين أول زوجات النبي ﷺ؟', o:['خديجة بنت خويلد','عائشة','حفصة','سودة'], a:0, d:2},
+  {q:'اسم أم النبي ﷺ إيه؟', o:['آمنة بنت وهب','خديجة','حليمة','فاطمة'], a:0, d:2},
+  {q:'اسم أبو النبي ﷺ إيه؟', o:['عبد الله','عبد المطلب','أبو طالب','العباس'], a:0, d:2},
+  {q:'جزء عمّ هو الجزء رقم كام في المصحف؟', o:['30','1','15','20'], a:0, d:3},
+  {q:'أنهي سورة بتبدأ بـ«قل هو الله أحد»؟', o:['الإخلاص','الفاتحة','الكوثر','الفلق'], a:0, d:1},
+  {q:'كام ركعة في صلاة المغرب؟', o:['3','2','4','5'], a:0, d:2},
+  {q:'كام ركعة في صلاة الفجر؟', o:['2','3','4','1'], a:0, d:2},
+  {q:'ليلة القدر في أنهي شهر؟', o:['رمضان','شعبان','رجب','ذو الحجة'], a:0, d:1},
+  {q:'القرآن نزل على النبي ﷺ في غار إيه؟', o:['حراء','ثور','كهف','أحد'], a:0, d:2},
+  {q:'الهجرة كانت من مكة إلى أنهي مدينة؟', o:['المدينة','الطائف','اليمن','الشام'], a:0, d:2},
+  {q:'النبي ﷺ عاش كام سنة؟', o:['63','60','65','70'], a:0, d:3},
+  {q:'مين أول الخلفاء الراشدين؟', o:['أبو بكر الصديق','عمر بن الخطاب','عثمان بن عفان','علي بن أبي طالب'], a:0, d:2},
+  {q:'لقب «الفاروق» كان لمين؟', o:['عمر بن الخطاب','أبو بكر','عثمان','علي'], a:0, d:2},
+  {q:'لقب «ذو النورين» كان لمين؟', o:['عثمان بن عفان','علي','عمر','أبو بكر'], a:0, d:3},
+  {q:'كام باب للجنة؟', o:['8','7','9','10'], a:0, d:3},
+  {q:'الصلاة بنتجه ناحية إيه؟', o:['الكعبة','المدينة','القدس','الشام'], a:0, d:1},
+  {q:'عيد الفطر بييجي بعد شهر إيه؟', o:['رمضان','شعبان','ذو الحجة','محرم'], a:0, d:1},
+  {q:'عيد الأضحى في أنهي شهر؟', o:['ذو الحجة','رمضان','شوال','محرم'], a:0, d:2},
+  {q:'كام نبي من «أولي العزم» من الرسل؟', o:['5','4','6','3'], a:0, d:3},
+  {q:'أنهي سورة بتتسمى «أم الكتاب»؟', o:['الفاتحة','البقرة','يس','الرحمن'], a:0, d:2},
+  {q:'الكعبة موجودة في أنهي مدينة؟', o:['مكة','المدينة','الطائف','جدة'], a:0, d:1},
+  {q:'الصيام من الفجر لحد إيه؟', o:['المغرب','العصر','الظهر','العشاء'], a:0, d:1}
+];
+
+window.YG_BANK.science = [
+  {q:'الرمز الكيميائي للماء إيه؟', o:['H2O','CO2','O2','H2O2'], a:0, d:1},
+  {q:'الكوكب الأحمر هو؟', o:['المريخ','الزهرة','عطارد','المشتري'], a:0, d:1},
+  {q:'أكبر كوكب في المجموعة الشمسية؟', o:['المشتري','زحل','الأرض','نبتون'], a:0, d:2},
+  {q:'أقرب كوكب للشمس؟', o:['عطارد','الزهرة','الأرض','المريخ'], a:0, d:2},
+  {q:'سرعة الضوء تقريبًا كام كيلومتر في الثانية؟', o:['300 ألف','30 ألف','3 مليون','3 آلاف'], a:0, d:2},
+  {q:'عدد عظام جسم الإنسان البالغ كام عظمة؟', o:['206','300','150','250'], a:0, d:3},
+  {q:'عدد أسنان الإنسان البالغ كام سنة؟', o:['32','28','36','30'], a:0, d:2},
+  {q:'أكبر عضو داخلي في جسم الإنسان؟', o:['الكبد','القلب','الرئة','المعدة'], a:0, d:2},
+  {q:'العضو المسؤول عن ضخ الدم في الجسم؟', o:['القلب','الكبد','الكلى','الرئة'], a:0, d:1},
+  {q:'النباتات بتاخد أنهي غاز في عملية البناء الضوئي؟', o:['ثاني أكسيد الكربون','الأكسجين','النيتروجين','الهيدروجين'], a:0, d:2},
+  {q:'أكتر غاز موجود في الغلاف الجوي؟', o:['النيتروجين','الأكسجين','ثاني أكسيد الكربون','الهيدروجين'], a:0, d:3},
+  {q:'عدد الكروموسومات في خلية الإنسان؟', o:['46','23','48','44'], a:0, d:3},
+  {q:'وحدة قياس القوة إيه؟', o:['نيوتن','جول','واط','أمبير'], a:0, d:2},
+  {q:'الماء بيتجمد عند كام درجة مئوية؟', o:['صفر','100','10','-10'], a:0, d:1},
+  {q:'الرقم الهيدروجيني المتعادل كام؟', o:['7','0','14','5'], a:0, d:3},
+  {q:'أصغر وحدة بناء في الكائن الحي؟', o:['الخلية','الذرة','النسيج','العضو'], a:0, d:1},
+  {q:'مين صاحب قانون الجذب العام؟', o:['نيوتن','أينشتاين','جاليليو','داروين'], a:0, d:2},
+  {q:'أنهي جزء في الخلية مسؤول عن إنتاج الطاقة؟', o:['الميتوكوندريا','النواة','الغشاء','السيتوبلازم'], a:0, d:3},
+  {q:'المعدن اللي بيكون سائل في درجة حرارة الغرفة؟', o:['الزئبق','الحديد','النحاس','الألومنيوم'], a:0, d:3},
+  {q:'فيتامين إيه اللي بناخده من الشمس؟', o:['فيتامين د','فيتامين سي','فيتامين أ','فيتامين ب12'], a:0, d:2},
+  {q:'نقص فيتامين سي بيسبب مرض إيه؟', o:['الإسقربوط','الأنيميا','الكساح','السكري'], a:0, d:3},
+  {q:'الدم بينقل الأكسجين عن طريق مادة اسمها؟', o:['الهيموجلوبين','البلازما','الصفائح','الكوليسترول'], a:0, d:3},
+  {q:'أنهي كوكب مشهور بحلقاته الواضحة؟', o:['زحل','المشتري','أورانوس','نبتون'], a:0, d:2},
+  {q:'الشمس عبارة عن إيه؟', o:['نجم','كوكب','قمر','مذنب'], a:0, d:1},
+  {q:'عدد كواكب المجموعة الشمسية؟', o:['8','9','7','10'], a:0, d:2},
+  {q:'خسوف القمر بيحصل لما؟', o:['الأرض تحجب ضوء الشمس عن القمر','القمر يحجب الشمس','الشمس تحجب الأرض','القمر يختفي'], a:0, d:3},
+  {q:'سرعة الصوت في الهواء تقريبًا كام متر في الثانية؟', o:['343','150','1000','50'], a:0, d:3},
+  {q:'تحول المادة من سائل لغاز اسمه؟', o:['التبخر','التكاثف','التجمد','الانصهار'], a:0, d:1},
+  {q:'تحول المادة من غاز لسائل اسمه؟', o:['التكاثف','التبخر','التسامي','الانصهار'], a:0, d:2},
+  {q:'أنهي عضلة بتحرك القلب؟', o:['العضلة القلبية','العضلة الهيكلية','العضلة الملساء','عضلة الحجاب'], a:0, d:3},
+  {q:'أنهي عضو مسؤول عن التوازن في الجسم؟', o:['الأذن الداخلية','العين','الأنف','اللسان'], a:0, d:3},
+  {q:'كمية الدم في جسم الإنسان البالغ تقريبًا كام لتر؟', o:['5 لتر','2 لتر','10 لتر','8 لتر'], a:0, d:3},
+  {q:'الحمض النووي DNA موجود فين في الخلية؟', o:['النواة','الغشاء','السيتوبلازم','الفجوة'], a:0, d:2},
+  {q:'مين صاحب نظرية التطور؟', o:['داروين','نيوتن','مندل','باستير'], a:0, d:2},
+  {q:'المعدن المستخدم في الأسلاك الكهربائية لأنه موصل جيد؟', o:['النحاس','الحديد','الرصاص','الزنك'], a:0, d:2},
+  {q:'الرمز الكيميائي للذهب إيه؟', o:['Au','Ag','Fe','Go'], a:0, d:2},
+  {q:'الرمز الكيميائي للأكسجين إيه؟', o:['O','Ox','Om','A'], a:0, d:1},
+  {q:'أنهي حالة للمادة في الشمس؟', o:['بلازما','غاز','سائل','صلبة'], a:0, d:3},
+  {q:'الغاز المستخدم في بالونات الحفلات اللي بيطير؟', o:['الهيليوم','الأكسجين','النيتروجين','الأرجون'], a:0, d:2},
+  {q:'أنهي عضو مسؤول عن تكوين البول؟', o:['الكلى','الكبد','المعدة','الطحال'], a:0, d:2}
+];
+
+window.YG_BANK.riddles = [
+  {q:'حاجة كل ما تاخد منها بتكبر، إيه هي؟', o:['الحفرة','الجبل','البحر','الشجرة'], a:0, d:2},
+  {q:'له أسنان ومش بيعض، إيه هو؟', o:['المشط','الكلب','السكين','المنشار'], a:0, d:1},
+  {q:'ابن أمك وأبوك ومش أخوك، مين؟', o:['أنت','ابن خالتك','ابن عمك','جارك'], a:0, d:2},
+  {q:'بيمشي بلا رجلين وبيكلم بلا لسان، إيه هو؟', o:['الوقت','القطار','الحمار','الريح'], a:0, d:3},
+  {q:'له عين ومش بيشوف، إيه هو؟', o:['الإبرة','القطة','الكاميرا','الشمس'], a:0, d:2},
+  {q:'بيتكلم من غير لسان، إيه هو؟', o:['الكتاب','الببغاء','الراديو','الصدى'], a:3, d:3},
+  {q:'حاجة في السما ولو نزلت الأرض تموت، إيه هي؟', o:['المطر','النجمة','الشمس','السحابة'], a:0, d:3},
+  {q:'بيشرب مية وبيموت لو شرب مية، إيه هو؟', o:['النار','السمكة','القطن','العطشان'], a:0, d:2},
+  {q:'له مفاتيح ومش بيفتح بيبان، إيه هو؟', o:['البيانو','النجار','البواب','المفتاح'], a:0, d:3},
+  {q:'بيكبر لما يصغر، إيه هو؟', o:['الظل','العمر','الجبل','الطفل'], a:0, d:3},
+  {q:'حاجة بتشوفها في المراية ومش بتقدر تلمسها، إيه هي؟', o:['صورتك','الزجاج','الضوء','الظلمة'], a:0, d:2},
+  {q:'بيدور حوالين نفسه طول اليوم، إيه هو؟', o:['عقارب الساعة','الترابيس','القط','المروحة'], a:0, d:2},
+  {q:'كل ما تمشي بيقل، إيه هو؟', o:['الطريق الباقي','الوقت','الحذاء','الظل'], a:0, d:2},
+  {q:'أخت خالتك ومش خالتك، مين تكون؟', o:['أمك','عمتك','بنت خالتك','مرات عمك'], a:0, d:3},
+  {q:'بيمشي على أربع الصبح، وعلى رجلين الظهر، وعلى تلاتة بالليل، مين؟', o:['الإنسان','الكلب','القط','الحصان'], a:0, d:2},
+  {q:'بيطير من غير جناح، إيه هو؟', o:['الوقت','العصفور','الطايرة','البالون'], a:0, d:2},
+  {q:'بينزل مية وما بيتبلش، إيه هو؟', o:['الشمس','الظل','المظلة','المركب'], a:0, d:3},
+  {q:'له رأس ومش عنده عينين، إيه هو؟', o:['الدبوس','الأفعى','السمكة','الإنسان'], a:0, d:2},
+  {q:'بيحمل بيته على ضهره، مين؟', o:['السلحفاة','النملة','الأرنب','القط'], a:0, d:1},
+  {q:'حاجة لو رميتها بعيد بترجعلك، إيه هي؟', o:['الكورة','السهم','الطوبة','الورقة'], a:0, d:1},
+  {q:'بيزيد كل سنة ومش بيتغير شكله، إيه هو؟', o:['العمر','الطول','البيت','الشعر'], a:0, d:3},
+  {q:'عنده وش ومش بيتكلم، إيه هو؟', o:['الساعة','المرايا','الكتاب','الكرسي'], a:0, d:2},
+  {q:'بيدخل المية ومش بيتبل، إيه هو؟', o:['الضوء','الحديدة','الخشب','الورق'], a:0, d:3},
+  {q:'له وشين ومش عنده عيون، إيه هو؟', o:['العملة','المرآة','الساعة','الكتاب'], a:0, d:3},
+  {q:'بيتكسر لو نطقت اسمه، إيه هو؟', o:['السكوت','الزجاج','الصوت','الوعد'], a:0, d:3},
+  {q:'بيمشي معاك في كل مكان ومش بيلبس، إيه هو؟', o:['ظلك','حذاءك','صوتك','نَفَسك'], a:0, d:2},
+  {q:'أول حاجة في الدنيا وآخر حاجة، إيه هي؟', o:['الكلمة','الشمس','المية','الهوا'], a:0, d:3},
+  {q:'له قلب ومش بينبض، إيه هو؟', o:['الميدان','الحجر','الحديدة','الخشب'], a:0, d:3},
+  {q:'كل ما بتبصله بيرجعلك نفس الشكل، إيه هو؟', o:['المرايا','الباب','الشباك','القلم'], a:0, d:1},
+  {q:'بيقطع كل حاجة ومش بيلمس حاجة، إيه هو؟', o:['الصوت','السكينة','النور','الهوا'], a:0, d:3},
+  {q:'بيغلي من غير نار، إيه هو؟', o:['الغضب','الشاي','المية','اللبن'], a:0, d:2},
+  {q:'حاجة بتاخد منك وبتديك، إيه هي؟', o:['الأرض','السما','البحر','الجبل'], a:0, d:3},
+  {q:'بيطير بلا جنحان وبيصيح بلا لسان، إيه هو؟', o:['الصوت','الطير','الهوا','السحاب'], a:0, d:3},
+  {q:'عنده سنين ومش بيعجز، إيه هو؟', o:['السلم الموسيقي','الإنسان','الشجرة','البيت'], a:0, d:3},
+  {q:'بيوصل قبل ما تسمعه، إيه هو؟', o:['البرق','الرصاصة','الصوت','الطايرة'], a:0, d:3},
+  {q:'له أصابع ومش بيده، إيه هو؟', o:['القفاز','الرجل','الفرشة','الكرسي'], a:0, d:2},
+  {q:'بيغرق ومش بيرجع تاني، إيه هو؟', o:['الغروب','المركب','السباح','الصخر'], a:0, d:3},
+  {q:'أهله عايشين في بيت واحد ومش بيقابلوا بعض، مين؟', o:['سكان الأرض','النجوم','الأسماك','الطيور'], a:0, d:3},
+  {q:'بيبان في السما بالليل ومش بيتلمس، إيه هو؟', o:['القمر','النجم الساطع بس','السحاب','الطيارات'], a:0, d:1},
+  {q:'بينزل من فوق وبيعلى من تحت، إيه هو؟', o:['المصعد','المطر','الطيارات','السلم'], a:0, d:3}
+];
+
+window.YG_BANK.general = [
+  {q:'عاصمة مصر إيه؟', o:['القاهرة','الإسكندرية','الجيزة','المنصورة'], a:0, d:1},
+  {q:'عدد أيام السنة الميلادية العادية كام يوم؟', o:['365','360','366','370'], a:0, d:1},
+  {q:'عدد ألوان قوس قزح؟', o:['7','6','5','8'], a:0, d:1},
+  {q:'عدد حروف اللغة العربية؟', o:['28','26','30','29'], a:0, d:2},
+  {q:'عملة مصر إيه؟', o:['الجنيه','الريال','الدينار','الدرهم'], a:0, d:1},
+  {q:'عدد أشهر السنة؟', o:['12','10','11','13'], a:0, d:1},
+  {q:'أسرع حيوان بري في العالم؟', o:['الفهد','الحصان','الأسد','الغزال'], a:0, d:1},
+  {q:'أكبر حيوان على وجه الأرض؟', o:['الحوت الأزرق','الفيل','الزرافة','القرش'], a:0, d:2},
+  {q:'عدد ساعات اليوم كام ساعة؟', o:['24','12','26','22'], a:0, d:1},
+  {q:'عدد أيام الأسبوع؟', o:['7','6','8','5'], a:0, d:1},
+  {q:'أكبر صحراء حارة في العالم؟', o:['الصحراء الكبرى','الربع الخالي','جوبي','كالاهاري'], a:0, d:2},
+  {q:'أعلى قمة جبل في العالم؟', o:['إيفرست','كليمنجارو','كيه 2','مونت بلان'], a:0, d:1},
+  {q:'أكبر دولة عربية مساحة؟', o:['الجزائر','السعودية','السودان','ليبيا'], a:0, d:2},
+  {q:'عدد الكواكب في المجموعة الشمسية؟', o:['8','9','7','10'], a:0, d:2},
+  {q:'أطول نهر في أفريقيا؟', o:['النيل','الكونغو','النيجر','الزامبيزي'], a:0, d:1},
+  {q:'عدد أسنان الإنسان البالغ؟', o:['32','28','30','36'], a:0, d:2},
+  {q:'الحاسة المسؤولة عن الشم؟', o:['الأنف','اللسان','الأذن','العين'], a:0, d:1},
+  {q:'أصغر شهر في عدد الأيام؟', o:['فبراير','يناير','مارس','أبريل'], a:0, d:1},
+  {q:'أول شهر في السنة الميلادية؟', o:['يناير','ديسمبر','مارس','فبراير'], a:0, d:1},
+  {q:'آخر شهر في السنة الميلادية؟', o:['ديسمبر','نوفمبر','يناير','أكتوبر'], a:0, d:1},
+  {q:'عدد أضلاع المثلث؟', o:['3','4','5','6'], a:0, d:1},
+  {q:'عدد أضلاع المربع؟', o:['4','3','5','6'], a:0, d:1},
+  {q:'أنهي لون بيتكون من خلط الأزرق والأصفر؟', o:['الأخضر','البرتقالي','البنفسجي','البني'], a:0, d:2},
+  {q:'أنهي لون بيتكون من خلط الأحمر والأصفر؟', o:['البرتقالي','الأخضر','البنفسجي','الأزرق'], a:0, d:2},
+  {q:'عدد الدقائق في الساعة؟', o:['60','100','50','90'], a:0, d:1},
+  {q:'عدد الثواني في الدقيقة؟', o:['60','30','100','50'], a:0, d:1},
+  {q:'أكبر عضو في جسم الإنسان من بره؟', o:['الجلد','الرئة','الكبد','المخ'], a:0, d:2},
+  {q:'عدد ألوان إشارة المرور؟', o:['3','2','4','5'], a:0, d:1},
+  {q:'برج القاهرة موجود في أنهي مدينة؟', o:['القاهرة','الجيزة','الإسكندرية','أسوان'], a:0, d:1},
+  {q:'أنهي وسيلة مواصلات بتمشي على قضبان؟', o:['القطار','الأتوبيس','التاكسي','التوكتوك'], a:0, d:1},
+  {q:'عدد أيام الأسبوع اللي فيها أجازة في مصر غالبًا؟', o:['2','1','3','0'], a:0, d:2},
+  {q:'أنهي فصل بييجي بعد الربيع؟', o:['الصيف','الشتا','الخريف','الربيع تاني'], a:0, d:1},
+  {q:'أنهي فصل بيسقط فيه المطر أكتر في مصر؟', o:['الشتا','الصيف','الربيع','الخريف'], a:0, d:1},
+  {q:'الحاجة اللي بتتحط في الشاي عشان يبقى حلو؟', o:['السكر','الملح','الليمون','اللبن'], a:0, d:1},
+  {q:'عدد أصابع اليد الواحدة عند الإنسان؟', o:['5','4','6','3'], a:0, d:1},
+  {q:'أنهي حاسة بتستخدمها في تذوق الأكل؟', o:['التذوق','السمع','الشم','اللمس'], a:0, d:1},
+  {q:'عدد أجنحة الطيور اللي بتطير؟', o:['2','4','6','3'], a:0, d:1},
+  {q:'أنهي كائن بيقدر يعيش في المية والبر؟', o:['الضفدع','الأسد','النسر','القط'], a:0, d:2},
+  {q:'عدد أرجل العنكبوت؟', o:['8','6','4','10'], a:0, d:2},
+  {q:'عدد أرجل الحشرة؟', o:['6','8','4','10'], a:0, d:2}
+];
+
+window.YG_BANK.geography = [
+  {q:'عاصمة اليابان إيه؟', o:['طوكيو','أوساكا','كيوتو','سيول'], a:0, d:1},
+  {q:'عاصمة فرنسا إيه؟', o:['باريس','ليون','مارسيليا','نيس'], a:0, d:1},
+  {q:'عاصمة السعودية إيه؟', o:['الرياض','جدة','مكة','الدمام'], a:0, d:1},
+  {q:'عاصمة الإمارات إيه؟', o:['أبوظبي','دبي','الشارقة','العين'], a:0, d:2},
+  {q:'أكبر دولة في العالم مساحة؟', o:['روسيا','كندا','الصين','أمريكا'], a:0, d:2},
+  {q:'أصغر قارة في العالم مساحة؟', o:['أستراليا','أوروبا','أنتاركتيكا','أمريكا الجنوبية'], a:0, d:2},
+  {q:'أكبر محيط في العالم؟', o:['الهادي','الأطلنطي','الهندي','المتجمد الشمالي'], a:0, d:2},
+  {q:'أطول نهر في أفريقيا؟', o:['النيل','الكونغو','النيجر','الزامبيزي'], a:0, d:1},
+  {q:'البحر اللي بين مصر والسعودية؟', o:['البحر الأحمر','البحر المتوسط','الخليج العربي','بحر العرب'], a:0, d:1},
+  {q:'قناة السويس بتربط بين أنهي بحرين؟', o:['المتوسط والأحمر','الأحمر والعربي','المتوسط والأسود','الأحمر والأسود'], a:0, d:2},
+  {q:'عدد محافظات مصر كام محافظة؟', o:['27','25','29','22'], a:0, d:3},
+  {q:'أعلى قمة جبل في العالم؟', o:['إيفرست','كليمنجارو','مونت بلان','كي 2'], a:0, d:1},
+  {q:'أعلى برج في العالم حاليًا؟', o:['برج خليفة','برج شنغهاي','أبراج الكويت','برج إيفل'], a:0, d:2},
+  {q:'أكبر جزيرة في العالم؟', o:['جرينلاند','مدغشقر','بورنيو','سومطرة'], a:0, d:3},
+  {q:'أكبر صحراء حارة في العالم؟', o:['الصحراء الكبرى','صحراء الربع الخالي','صحراء جوبي','صحراء كالاهاري'], a:0, d:2},
+  {q:'أكبر دولة عربية مساحة؟', o:['الجزائر','السعودية','السودان','ليبيا'], a:0, d:2},
+  {q:'عدد قارات العالم؟', o:['7','6','5','8'], a:0, d:1},
+  {q:'عاصمة إيطاليا إيه؟', o:['روما','ميلانو','نابولي','تورينو'], a:0, d:1},
+  {q:'عاصمة ألمانيا إيه؟', o:['برلين','ميونخ','هامبورج','فرانكفورت'], a:0, d:2},
+  {q:'عاصمة تركيا إيه؟', o:['أنقرة','إسطنبول','إزمير','بورصة'], a:0, d:2},
+  {q:'عاصمة المغرب إيه؟', o:['الرباط','الدار البيضاء','مراكش','فاس'], a:0, d:2},
+  {q:'عاصمة الأردن إيه؟', o:['عمّان','إربد','الزرقاء','العقبة'], a:0, d:2},
+  {q:'عاصمة لبنان إيه؟', o:['بيروت','طرابلس','صيدا','جونية'], a:0, d:2},
+  {q:'جبال الهيمالايا في أنهي قارة؟', o:['آسيا','أوروبا','أفريقيا','أمريكا الجنوبية'], a:0, d:2},
+  {q:'نهر الأمازون في أنهي قارة؟', o:['أمريكا الجنوبية','أفريقيا','آسيا','أمريكا الشمالية'], a:0, d:2},
+  {q:'أصغر دولة في العالم مساحة؟', o:['الفاتيكان','موناكو','مالطا','سان مارينو'], a:0, d:3},
+  {q:'أهرامات الجيزة في أنهي دولة؟', o:['مصر','السودان','المكسيك','العراق'], a:0, d:1},
+  {q:'المحيط اللي بين أفريقيا وأمريكا؟', o:['الأطلنطي','الهادي','الهندي','المتجمد الجنوبي'], a:0, d:2},
+  {q:'خط الطول الرئيسي بيتسمى؟', o:['جرينتش','خط الاستواء','مدار السرطان','خط التاريخ'], a:0, d:3},
+  {q:'البحر الميت مشترك بين أنهي دولتين؟', o:['الأردن وفلسطين','مصر والسودان','لبنان وسوريا','تركيا واليونان'], a:0, d:3},
+  {q:'عاصمة الهند إيه؟', o:['نيودلهي','مومباي','كولكاتا','تشيناي'], a:0, d:2},
+  {q:'عاصمة الصين إيه؟', o:['بكين','شنغهاي','هونج كونج','شنتشن'], a:0, d:2},
+  {q:'عاصمة إسبانيا إيه؟', o:['مدريد','برشلونة','إشبيلية','بلنسية'], a:0, d:2},
+  {q:'أعلى جبل في مصر إيه؟', o:['سانت كاترين','موسى','الشيخ','الجبل الأحمر'], a:0, d:3},
+  {q:'مدينة مصرية مشهورة بالسياحة الشاطئية على البحر الأحمر؟', o:['الغردقة','الإسكندرية','دمياط','رشيد'], a:0, d:2},
+  {q:'عاصمة كندا إيه؟', o:['أوتاوا','تورنتو','مونتريال','فانكوفر'], a:0, d:3},
+  {q:'عاصمة أستراليا إيه؟', o:['كانبيرا','سيدني','ملبورن','بيرث'], a:0, d:3},
+  {q:'عاصمة البرازيل إيه؟', o:['برازيليا','ريو دي جانيرو','ساو باولو','سلفادور'], a:0, d:3},
+  {q:'بحيرة ناصر تكونت بسبب إيه؟', o:['بناء السد العالي','زلزال','فيضان النيل الطبيعي','حفر قناة'], a:0, d:3},
+  {q:'عاصمة اليونان إيه؟', o:['أثينا','سالونيك','باتراس','هيراكليون'], a:0, d:2}
+];
+
+window.YG_BANK.history = [
+  {q:'مين بنى الأهرامات؟', o:['المصريون القدماء','الرومان','الإغريق','العثمانيون'], a:0, d:1},
+  {q:'الحرب العالمية التانية خلصت سنة كام؟', o:['1945','1939','1918','1950'], a:0, d:2},
+  {q:'الحرب العالمية الأولى بدأت سنة كام؟', o:['1914','1918','1939','1900'], a:0, d:3},
+  {q:'مين وصل لأمريكا سنة 1492؟', o:['كريستوفر كولومبوس','ماجلان','فاسكو دا جاما','ماركو بولو'], a:0, d:2},
+  {q:'مين حرر القدس من الصليبيين؟', o:['صلاح الدين الأيوبي','عمرو بن العاص','محمد الفاتح','خالد بن الوليد'], a:0, d:2},
+  {q:'مين بيتعتبر مؤسس مصر الحديثة؟', o:['محمد علي باشا','جمال عبد الناصر','سعد زغلول','أحمد عرابي'], a:0, d:2},
+  {q:'ثورة 23 يوليو كانت سنة كام؟', o:['1952','1919','1967','1973'], a:0, d:2},
+  {q:'مين أول رئيس لمصر بعد ثورة 23 يوليو؟', o:['محمد نجيب','جمال عبد الناصر','أنور السادات','حسني مبارك'], a:0, d:3},
+  {q:'الاتحاد السوفيتي انهار سنة كام؟', o:['1991','1989','1985','1995'], a:0, d:3},
+  {q:'السد العالي اتبني في عهد مين؟', o:['جمال عبد الناصر','أنور السادات','محمد نجيب','حسني مبارك'], a:0, d:2},
+  {q:'الحرب الباردة كانت بين أنهي قوتين؟', o:['أمريكا والاتحاد السوفيتي','ألمانيا وفرنسا','الصين واليابان','بريطانيا وروسيا'], a:0, d:2},
+  {q:'مين فتح مصر؟', o:['عمرو بن العاص','خالد بن الوليد','سعد بن أبي وقاص','طارق بن زياد'], a:0, d:2},
+  {q:'معركة حطين كانت سنة كام؟', o:['1187','1453','1099','1291'], a:0, d:3},
+  {q:'الإسكندر الأكبر كان من أنهي بلد؟', o:['مقدونيا','اليونان','رومانيا','مصر'], a:0, d:3},
+  {q:'مين وصل للهند بحرًا من طريق رأس الرجاء الصالح؟', o:['فاسكو دا جاما','كولومبوس','ماجلان','ماركو بولو'], a:0, d:3},
+  {q:'مين قاد المسلمين في معركة القادسية؟', o:['سعد بن أبي وقاص','خالد بن الوليد','عمرو بن العاص','المثنى بن حارثة'], a:0, d:3},
+  {q:'نابليون كان إمبراطور أنهي دولة؟', o:['فرنسا','إيطاليا','إسبانيا','النمسا'], a:0, d:2},
+  {q:'الثورة الفرنسية كانت سنة كام؟', o:['1789','1799','1815','1848'], a:0, d:3},
+  {q:'مين أول رئيس للولايات المتحدة؟', o:['جورج واشنطن','أبراهام لينكولن','توماس جيفرسون','جون آدامز'], a:0, d:2},
+  {q:'تمثال أبو الهول موجود فين؟', o:['الجيزة','الأقصر','أسوان','الإسكندرية'], a:0, d:1},
+  {q:'سور الصين العظيم بناه مين؟', o:['الصينيون القدماء','اليابانيون','المغول','الفرس'], a:0, d:2},
+  {q:'مدينة بابل القديمة كانت في أنهي دولة حديثة؟', o:['العراق','سوريا','مصر','إيران'], a:0, d:3},
+  {q:'الكتابة المصرية القديمة اسمها إيه؟', o:['الهيروغليفية','المسمارية','اللاتينية','الفينيقية'], a:0, d:2},
+  {q:'مين فك رموز حجر رشيد؟', o:['شامبليون','نيوتن','داروين','كولومبوس'], a:0, d:3},
+  {q:'حجر رشيد موجود حاليًا في أنهي متحف؟', o:['المتحف البريطاني','المتحف المصري','اللوفر','متحف برلين'], a:0, d:3},
+  {q:'ثورة 1919 في مصر قادها مين؟', o:['سعد زغلول','أحمد عرابي','محمد علي','مصطفى كامل'], a:0, d:3},
+  {q:'حرب أكتوبر كانت سنة كام؟', o:['1973','1967','1956','1948'], a:0, d:2},
+  {q:'حرب 1967 معروفة في مصر باسم؟', o:['النكسة','النصر','العدوان الثلاثي','حرب الاستنزاف'], a:0, d:2},
+  {q:'معاهدة كامب ديفيد كانت بين مصر و؟', o:['إسرائيل','بريطانيا','فرنسا','السودان'], a:0, d:2},
+  {q:'الهرم الأكبر في الجيزة اتبني في عهد الملك؟', o:['خوفو','خفرع','منقرع','رمسيس الثاني'], a:0, d:3},
+  {q:'توت عنخ آمون كان إيه؟', o:['ملك مصري قديم','قائد عسكري روماني','فيلسوف يوناني','كاتب عربي'], a:0, d:2},
+  {q:'عاصمة الإمبراطورية الرومانية كانت؟', o:['روما','أثينا','باريس','القسطنطينية'], a:0, d:2},
+  {q:'سقوط القسطنطينية كان سنة كام؟', o:['1453','1492','1187','1291'], a:0, d:3},
+  {q:'مين فتح القسطنطينية؟', o:['محمد الفاتح','صلاح الدين','سليمان القانوني','خالد بن الوليد'], a:0, d:3},
+  {q:'الدولة العثمانية انتهت بعد أنهي حرب؟', o:['الحرب العالمية الأولى','الحرب العالمية التانية','حرب القرم','حرب البلقان'], a:0, d:3},
+  {q:'الحرب العالمية التانية بدأت سنة كام؟', o:['1939','1945','1914','1941'], a:0, d:2},
+  {q:'بعثة مين أول من طاف حول الكرة الأرضية؟', o:['ماجلان','كولومبوس','فاسكو دا جاما','جيمس كوك'], a:0, d:3},
+  {q:'صلاح الدين الأيوبي كان قائد أنهي دولة؟', o:['الأيوبيين','المماليك','العثمانيين','العباسيين'], a:0, d:2},
+  {q:'المماليك حكموا مصر قبل مين؟', o:['العثمانيين','الرومان','الفراعنة','البريطانيين'], a:0, d:3},
+  {q:'الخلافة العباسية كانت عاصمتها؟', o:['بغداد','دمشق','القاهرة','مكة'], a:0, d:3}
+];
+
+window.YG_BANK.tech = [
+  {q:'HTML بتستخدم في إيه؟', o:['بناء هيكل صفحات الويب','تنسيق الألوان','تشغيل قواعد البيانات','ضغط الصور'], a:0, d:1},
+  {q:'CSS وظيفتها إيه؟', o:['تنسيق شكل صفحات الويب','تخزين البيانات','حماية الشبكة','كتابة الخوادم'], a:0, d:1},
+  {q:'JavaScript إيه نوعها؟', o:['لغة برمجة للويب','لغة تصميم','برنامج تحرير صور','نظام تشغيل'], a:0, d:1},
+  {q:'البايت بيساوي كام بت؟', o:['8','4','16','10'], a:0, d:2},
+  {q:'الكيلوبايت بيساوي كام بايت (بالطريقة التقليدية)؟', o:['1024','1000 بالظبط','512','2048'], a:0, d:2},
+  {q:'CPU معناه إيه؟', o:['المعالج المركزي','ذاكرة التخزين','كرت الشاشة','نظام الحماية'], a:0, d:1},
+  {q:'RAM إيه وظيفتها؟', o:['ذاكرة مؤقتة للبرامج الشغالة','تخزين دائم للملفات','الاتصال بالإنترنت','تشفير البيانات'], a:0, d:2},
+  {q:'الفرق الأساسي في HTTPS إنها؟', o:['مشفرة','أسرع','مجانية','أقدم'], a:0, d:2},
+  {q:'كود 404 في المتصفح معناه إيه؟', o:['الصفحة مش موجودة','السيرفر واقع','كلمة سر غلط','اتصال مقطوع'], a:0, d:2},
+  {q:'مين أسس مايكروسوفت؟', o:['بيل جيتس','ستيف جوبز','مارك زوكربيرج','إيلون ماسك'], a:0, d:2},
+  {q:'مين من مؤسسي أبل؟', o:['ستيف جوبز','بيل جيتس','جيف بيزوس','لاري بيدج'], a:0, d:2},
+  {q:'نظام أندرويد مبني على نواة إيه؟', o:['لينكس','ويندوز','ماك','يونكس'], a:0, d:3},
+  {q:'USB اختصار لإيه؟', o:['Universal Serial Bus','United System Board','User Storage Box','Universal Signal Band'], a:0, d:3},
+  {q:'GitHub منصة بتعمل إيه؟', o:['استضافة كود ومشاريع برمجية','شراء أجهزة','تحرير الفيديو','بريد إلكتروني'], a:0, d:1},
+  {q:'أنهي أسرع في القراءة والكتابة؟', o:['SSD','HDD','فلاشة قديمة','قرص مرن'], a:0, d:2},
+  {q:'الجيجابايت بيساوي كام ميجابايت؟', o:['1024','100','512','2048'], a:0, d:2},
+  {q:'سرعة الإنترنت بتتقاس بوحدة إيه؟', o:['ميجابت في الثانية','ميجابايت في الساعة','هيرتز','واط'], a:0, d:2},
+  {q:'عنوان IP بيعرّف إيه؟', o:['جهاز على الشبكة','اسم الموقع','كلمة السر','نوع المتصفح'], a:0, d:2},
+  {q:'DNS وظيفته إيه؟', o:['تحويل اسم الموقع لعنوان IP','تسريع الإنترنت','حماية الملفات','ضغط الصور'], a:0, d:3},
+  {q:'بايثون إيه؟', o:['لغة برمجة','برنامج جداول','نظام تشغيل','قاعدة بيانات'], a:0, d:1},
+  {q:'الذكاء الاصطناعي بيعمل إيه؟', o:['محاكاة قدرات ذهنية زي التعلم والاستنتاج','تسريع المعالج','تكبير الشاشة','ضغط الملفات'], a:0, d:2},
+  {q:'URL إيه؟', o:['عنوان المورد على الإنترنت','نوع ملف','برنامج حماية','اسم سيرفر'], a:0, d:2},
+  {q:'الفرق الأساسي بين IPv4 و IPv6 إيه؟', o:['طول العنوان','سرعة الاتصال','نوع الكابل','عدد الأجهزة اللي بتشتغل'], a:0, d:3},
+  {q:'صيغة GIF بتستخدم أكتر في إيه؟', o:['صور متحركة','ملفات صوت','مستندات','برامج'], a:0, d:2},
+  {q:'صيغة PDF معروفة بأنها؟', o:['مستند ثابت الشكل على أي جهاز','ملف صوتي','صورة متحركة','قاعدة بيانات'], a:0, d:2},
+  {q:'الفيروس في الكمبيوتر إيه؟', o:['برنامج ضار','عطل في الشاشة','كابل تالف','نسخة احتياطية'], a:0, d:1},
+  {q:'الجدار الناري (Firewall) بيعمل إيه؟', o:['يحمي الشبكة من الدخول غير المصرح','يسرع النت','ينسخ الملفات','يشحن البطارية'], a:0, d:2},
+  {q:'الحوسبة السحابية (Cloud) معناها إيه؟', o:['خدمات ومساحة تخزين على سيرفرات بعيدة','كمبيوتر بيطير','شبكة محلية','برنامج رسم'], a:0, d:2},
+  {q:'النسخة الاحتياطية (Backup) الهدف منها إيه؟', o:['استرجاع البيانات لو ضاعت','زيادة سرعة الجهاز','توفير الكهرباء','تشفير الملفات'], a:0, d:1},
+  {q:'الكاش (Cache) بيساعد في إيه؟', o:['تسريع التحميل بملفات محفوظة مؤقتًا','زيادة مساحة الهارد','حماية كلمة السر','ضغط الفيديو'], a:0, d:2},
+  {q:'كلمة «باج» (Bug) في البرمجة معناها إيه؟', o:['خطأ في الكود','فيروس','تحديث','نسخة تجريبية'], a:0, d:1},
+  {q:'الـ API بتخلي الأنظمة تعمل إيه؟', o:['تتكلم مع بعضها برمجيًا','تشحن بعضها','تشيل بعضها','تطبع بعضها'], a:0, d:2},
+  {q:'GPU معناه إيه؟', o:['معالج الرسومات','معالج الشبكة','وحدة تخزين','برنامج حماية'], a:0, d:2},
+  {q:'البلوتوث إيه؟', o:['اتصال لاسلكي قصير المدى','شبكة سلكية','بروتوكول بريد','صيغة صور'], a:0, d:1},
+  {q:'شبكة 5G هي؟', o:['الجيل الخامس من شبكات الموبايل','نوع واي فاي','سرعة إنترنت ثابت','تردد راديو'], a:0, d:2},
+  {q:'«أوبن سورس» (Open Source) معناها إيه؟', o:['الكود المصدري متاح للكل','البرنامج مجاني للاستخدام بس','البرنامج بدون أخطاء','البرنامج سريع'], a:0, d:2},
+  {q:'قاعدة البيانات بتعمل إيه؟', o:['بتنظم وتخزن البيانات','بتصمم الصفحات','بتشفر كلمات السر','بتسرع المعالج'], a:0, d:1},
+  {q:'SQL إيه؟', o:['لغة استعلام قواعد البيانات','لغة تصميم','نظام تشغيل','برنامج جداول بس'], a:0, d:2},
+  {q:'النظام الثنائي (Binary) بيعتمد على كام رقم؟', o:['2','10','16','8'], a:0, d:2},
+  {q:'التشفير (Encryption) الهدف منه إيه؟', o:['حماية البيانات من القراءة غير المصرح بها','تسريع الاتصال','تقليل حجم الملفات','نسخ البيانات'], a:0, d:2}
+];
+
+window.YG_BANK.arabic = [
+  {q:'أنواع الكلمة في اللغة العربية إيه؟', o:['اسم وفعل وحرف','اسم وفعل فقط','فعل وحرف فقط','اسم وحرف فقط'], a:0, d:1},
+  {q:'جمع كلمة «كتاب» إيه؟', o:['كتب','كتابات','مكتبات','كاتبين'], a:0, d:1},
+  {q:'مضاد كلمة «كريم» إيه؟', o:['بخيل','سخي','جواد','معطاء'], a:0, d:1},
+  {q:'مفرد كلمة «تلاميذ» إيه؟', o:['تلميذ','تلميذة','تالميذ','تلمذة'], a:0, d:1},
+  {q:'المثنى من «طالب» إيه؟', o:['طالبان','طالبين','طوالب','طالبون'], a:0, d:2},
+  {q:'علامة رفع الفاعل إيه؟', o:['الضمة','الفتحة','الكسرة','السكون'], a:0, d:2},
+  {q:'علامة نصب المفعول به إيه؟', o:['الفتحة','الضمة','الكسرة','السكون'], a:0, d:2},
+  {q:'اسم الفاعل من الفعل «كتب» إيه؟', o:['كاتب','مكتوب','كتابة','مكتب'], a:0, d:2},
+  {q:'اسم المفعول من الفعل «كتب» إيه؟', o:['مكتوب','كاتب','كتابة','مكتبة'], a:0, d:2},
+  {q:'الفعل الماضي من «يذهب» إيه؟', o:['ذهب','يذهب','اذهب','ذاهب'], a:0, d:1},
+  {q:'أمر الفعل «يكتب» إيه؟', o:['اكتب','يكتب','كتب','كاتب'], a:0, d:1},
+  {q:'أنهي كلمة من دول حرف جر؟', o:['من','كتب','جميل','بيت'], a:0, d:1},
+  {q:'أنهي كلمة من دول اسم؟', o:['بيت','جلس','ذهب','اكتب'], a:0, d:1},
+  {q:'أنهي كلمة من دول فعل؟', o:['جلس','بيت','قلم','سماء'], a:0, d:1},
+  {q:'كلمة «الشمس» مذكر ولا مؤنث؟', o:['مؤنث','مذكر','الاتنين','ولا واحد'], a:0, d:2},
+  {q:'كلمة «القمر» مذكر ولا مؤنث؟', o:['مذكر','مؤنث','الاتنين','ولا واحد'], a:0, d:2},
+  {q:'مضاد كلمة «الصدق» إيه؟', o:['الكذب','الأمانة','الصراحة','الوفاء'], a:0, d:1},
+  {q:'جمع كلمة «بيت» إيه؟', o:['بيوت','بيتان','بيات','أبيات'], a:0, d:1},
+  {q:'جمع كلمة «قلم» إيه؟', o:['أقلام','قلمان','قليم','قلام'], a:0, d:1},
+  {q:'مفرد كلمة «نساء» إيه؟', o:['امرأة','ناس','نسوة','أنس'], a:0, d:2},
+  {q:'المثنى من «كتاب» إيه؟', o:['كتابان','كتابين','كتبان','كتائب'], a:0, d:2},
+  {q:'جمع كلمة «مدرسة» إيه؟', o:['مدارس','مدرسات','مدارسة','دراس'], a:0, d:1},
+  {q:'الهمزة في كلمة «أحمد» همزة إيه؟', o:['قطع','وصل','مد','تخفيف'], a:0, d:3},
+  {q:'الهمزة في كلمة «اسم» همزة إيه؟', o:['وصل','قطع','أصلية','زائدة'], a:0, d:3},
+  {q:'كلمة «الذي» إيه؟', o:['اسم موصول','حرف جر','فعل ماضٍ','اسم إشارة'], a:0, d:2},
+  {q:'«في» إيه نوعها؟', o:['حرف جر','اسم','فعل','حرف عطف'], a:0, d:2},
+  {q:'الواو في «جاء أحمد وعلي» إيه؟', o:['حرف عطف','حرف جر','حرف نفي','اسم'], a:0, d:3},
+  {q:'«هل» أداة إيه؟', o:['استفهام','نفي','نهي','نداء'], a:0, d:2},
+  {q:'«لكن» أداة إيه؟', o:['استدراك','استفهام','تعجب','نداء'], a:0, d:3},
+  {q:'اسم الآلة من الفعل «فتح» إيه؟', o:['مفتاح','فاتح','مفتوح','فتح'], a:0, d:2},
+  {q:'اسم المكان من الفعل «جلس» إيه؟', o:['مجلس','جالس','مجلسة','جلوس'], a:0, d:2},
+  {q:'مضاد كلمة «طويل» إيه؟', o:['قصير','عريض','كبير','رفيع'], a:0, d:1},
+  {q:'جمع كلمة «صديق» إيه؟', o:['أصدقاء','صديقان','صداقة','صدقاءات'], a:0, d:1},
+  {q:'جملة «كتاب مفيد» جملة إيه؟', o:['اسمية','فعلية','شرطية','استفهامية'], a:0, d:2},
+  {q:'جملة «ذهب الولد» جملة إيه؟', o:['فعلية','اسمية','شرطية','استفهامية'], a:0, d:2},
+  {q:'الفاعل في «كتب محمد الدرس» مين؟', o:['محمد','الدرس','كتب','ضمنية'], a:0, d:2},
+  {q:'المفعول به في «أكل الطفل التفاحة» إيه؟', o:['التفاحة','الطفل','أكل','مفعول'], a:0, d:2},
+  {q:'«يا» أداة إيه؟', o:['نداء','نفي','استفهام','تعجب'], a:0, d:2},
+  {q:'«لن» أداة إيه؟', o:['نفي ونصب','رفع','جر','نداء'], a:0, d:3},
+  {q:'مضاد كلمة «قوي» إيه؟', o:['ضعيف','شديد','صلب','قاسٍ'], a:0, d:1}
+];
+
+window.YG_BANK.movies = [
+  {q:'فيلم «تيتانيك» بطولة مين؟', o:['ليوناردو دي كابريو','براد بيت','توم كروز','جوني ديب'], a:0, d:1},
+  {q:'مخرج فيلم «Avatar» مين؟', o:['جيمس كاميرون','كريستوفر نولان','ستيفن سبيلبرج','ريدلي سكوت'], a:0, d:2},
+  {q:'لقب عادل إمام إيه؟', o:['الزعيم','النمر الأسود','الوحش','الأسطورة'], a:0, d:1},
+  {q:'عدد أفلام سلسلة هاري بوتر؟', o:['8','7','6','9'], a:0, d:2},
+  {q:'مخرج فيلم «The Godfather» مين؟', o:['فرانسيس فورد كوبولا','مارتن سكورسيزي','كوينتن تارانتينو','ستيفن سبيلبرج'], a:0, d:3},
+  {q:'جيمس بوند عميل سري لصالح أنهي دولة؟', o:['بريطانيا','أمريكا','فرنسا','روسيا'], a:0, d:2},
+  {q:'فيلم «الفيل الأزرق» مأخوذ من رواية لمين؟', o:['أحمد مراد','علاء الأسواني','نجيب محفوظ','يوسف زيدان'], a:0, d:2},
+  {q:'رواية «عمارة يعقوبيان» لمين؟', o:['علاء الأسواني','أحمد مراد','أحمد خالد توفيق','إحسان عبد القدوس'], a:0, d:2},
+  {q:'مهرجان كان السينمائي في أنهي دولة؟', o:['فرنسا','إيطاليا','أمريكا','إسبانيا'], a:0, d:2},
+  {q:'جوايز الأوسكار بتتوزع في أنهي دولة؟', o:['أمريكا','بريطانيا','فرنسا','كندا'], a:0, d:1},
+  {q:'مخرج فيلم «الرسالة» مين؟', o:['مصطفى العقاد','يوسف شاهين','محمد خان','عاطف الطيب'], a:0, d:3},
+  {q:'سوبرمان جاي من أنهي كوكب؟', o:['كريبتون','المريخ','زحل','نيبتون'], a:0, d:2},
+  {q:'باتمان بيعيش في أنهي مدينة خيالية؟', o:['جوثام','متروبوليس','ستار سيتي','سيدني'], a:0, d:2},
+  {q:'مسلسل «Game of Thrones» مأخوذ من روايات مين؟', o:['جورج آر آر مارتن','تولكين','جيه كيه رولينج','ستيفن كينج'], a:0, d:2},
+  {q:'مسلسل «فريندز» نوعه إيه؟', o:['كوميدي','رعب','بوليسي','تاريخي'], a:0, d:1},
+  {q:'مخرج فيلم «Interstellar» مين؟', o:['كريستوفر نولان','جيمس كاميرون','دينيس فيلنوف','جيه جيه أبرامز'], a:0, d:2},
+  {q:'مخرج فيلم «Inception» مين؟', o:['كريستوفر نولان','مارتن سكورسيزي','ريدلي سكوت','ديفيد فينشر'], a:0, d:2},
+  {q:'فيلم «The Lion King» من إنتاج أنهي شركة؟', o:['ديزني','بيكسار','وارنر','يونيفرسال'], a:0, d:1},
+  {q:'أول فيلم رسوم متحركة طويل لديزني إيه؟', o:['سنو وايت','سندريلا','بينوكيو','بامبي'], a:0, d:3},
+  {q:'لقب أحمد زكي إيه؟', o:['النمر الأسود','الزعيم','الوحش','الفنان'], a:0, d:2},
+  {q:'فيلم «الكيت كات» بطولة مين؟', o:['محمود عبد العزيز','عادل إمام','أحمد زكي','نور الشريف'], a:0, d:3},
+  {q:'فيلم «الحريف» بطولة مين؟', o:['عادل إمام','أحمد زكي','محمود عبد العزيز','نور الشريف'], a:0, d:3},
+  {q:'مخرج فيلم «سهر الليالي» مين؟', o:['محمد خان','يوسف شاهين','عاطف الطيب','داود عبد السيد'], a:0, d:3},
+  {q:'مهرجان الجونة السينمائي في أنهي دولة؟', o:['مصر','الأردن','المغرب','لبنان'], a:0, d:1},
+  {q:'شخصية «Don Corleone» في «العراب» مثلها مين؟', o:['مارلون براندو','أل باتشينو','روبرت دي نيرو','جاك نيكلسون'], a:0, d:3},
+  {q:'الجوكر في فيلم «The Dark Knight» مثلها مين؟', o:['هيث ليدجر','خواكين فينيكس','جاريد ليتو','جاك نيكلسون'], a:0, d:3},
+  {q:'فيلم «Parasite» من أنهي دولة؟', o:['كوريا الجنوبية','اليابان','الصين','تايلاند'], a:0, d:3},
+  {q:'فيلم «Spirited Away» من استوديو إيه؟', o:['جيبلي','ديزني','بيكسار','دريم وركس'], a:0, d:3},
+  {q:'مسلسل «Breaking Bad» بطله اسمه إيه؟', o:['والتر وايت','توني سوبرانو','ديكستر','شيرلوك'], a:0, d:3},
+  {q:'عدد الأصدقاء الأساسيين في مسلسل «فريندز»؟', o:['6','5','4','7'], a:0, d:2},
+  {q:'شخصية «إنديانا جونز» مثلها مين؟', o:['هاريسون فورد','توم كروز','ميل جيبسون','بروس ويليس'], a:0, d:2},
+  {q:'فيلم «Forrest Gump» بطولة مين؟', o:['توم هانكس','توم كروز','براد بيت','كيفن كوستنر'], a:0, d:2},
+  {q:'فيلم «Joker» سنة 2019 بطولة مين؟', o:['خواكين فينيكس','هيث ليدجر','جاريد ليتو','كريستيان بيل'], a:0, d:2},
+  {q:'فيلم «Avatar» صدر سنة كام؟', o:['2009','2012','2005','2015'], a:0, d:3},
+  {q:'فيلم «Frozen» من إنتاج مين؟', o:['ديزني','بيكسار','دريم وركس','سوني'], a:0, d:2},
+  {q:'فيلم «الناظر» بطولة مين؟', o:['أحمد حلمي','محمد هنيدي','كريم عبد العزيز','أحمد السقا'], a:0, d:2},
+  {q:'فيلم «صعيدي في الجامعة الأمريكية» بطولة مين؟', o:['محمد هنيدي','أحمد حلمي','علاء ولي الدين','محمد سعد'], a:0, d:2},
+  {q:'مسلسل «ليالي الحلمية» من أعمال مين؟', o:['أسامة أنور عكاشة','يسري الجندي','لينين الرملي','توفيق الحكيم'], a:0, d:3},
+  {q:'فيلم «The Matrix» بطلها اسمه إيه في الفيلم؟', o:['نيو','مورفيوس','ترينيتي','سميث'], a:0, d:3},
+  {q:'سلسلة أفلام «Toy Story» من إنتاج مين؟', o:['بيكسار','ديزني','دريم وركس','وارنر'], a:0, d:2}
+];
+
+/* مولّدات الأسئلة: الحساب الذهني والذكاء — بتتولد لحظيًا فمينفعش تتحفظ */
+window.YG_GEN = (function(){
+  function ri(a,b){ return Math.floor(Math.random()*(b-a+1))+a }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+  function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+
+  // يبني الاختيارات حوالين الإجابة الصح
+  function options(ans, spread, ar){
+    const set = new Set([ans]);
+    let guard = 0;
+    while(set.size < 4 && guard++ < 60){
+      let d = ri(1, spread);
+      if(Math.random() < .5) d = -d;
+      let v = ans + d;
+      if(ar === 'f' || ar === '%' || ar === 'م'){ v = Math.round(v*10)/10 }
+      if(v < 0) continue;
+      if(v === ans) continue;
+      set.add(v);
+    }
+    let base = ans;
+    while(set.size < 4){ base += ri(1,9); set.add(base) }
+    const arr = shuffle([...set]).map(v => String(v) + (ar && ar!=='م' ? ar : ''));
+    const ai = arr.indexOf(String(ans) + (ar && ar!=='م' ? ar : ''));
+    return { o: arr, a: ai };
+  }
+
+  function math(diff){
+    const lvl = diff || 1;
+    let q='', ans=0, unit='', spread=10;
+    const t = lvl===1 ? ri(1,4) : lvl===2 ? ri(1,6) : ri(3,8);
+    if(t===1){ const a=ri(11,lvl===1?49:99), b=ri(11,lvl===1?39:89); q=`${a} + ${b} = ؟`; ans=a+b; spread=Math.max(6,Math.round(ans*.12)) }
+    else if(t===2){ const a=ri(30,lvl===1?80:150), b=ri(11,a-1); q=`${a} − ${b} = ؟`; ans=a-b; spread=Math.max(6,Math.round(ans*.15)) }
+    else if(t===3){ const a=ri(2,lvl===1?6:9), b=ri(2,lvl===1?9:12); q=`${a} × ${b} = ؟`; ans=a*b; spread=Math.max(4,Math.round(ans*.2)) }
+    else if(t===4){ const b=ri(2,9), r=ri(2,lvl===1?9:15); q=`${b*r} ÷ ${b} = ؟`; ans=r; spread=4 }
+    else if(t===5){ const p=pick(lvl===2?[10,20,25,50]:[10,15,25,40]), n=pick([40,60,80,120,200,240,300]); q=`${p}% من ${n} = ؟`; ans=Math.round(p*n/100); spread=Math.max(4,Math.round(ans*.25)) }
+    else if(t===6){ const a=ri(3,9), b=ri(2,9), c=ri(2,9); q=`${a} × ${b} + ${c} = ؟`; ans=a*b+c; spread=Math.max(5,Math.round(ans*.15)) }
+    else if(t===7){ const a=ri(12,25), b=ri(11,19); q=`${a} × ${b} = ؟`; ans=a*b; spread=Math.max(20,Math.round(ans*.1)) }
+    else { const a=ri(100,999), b=ri(100,499); q=`${a} + ${b} = ؟`; ans=a+b; spread=Math.max(20,Math.round(ans*.06)) }
+    const o = options(ans, spread, unit);
+    return { q, o:o.o, a:o.a, d:lvl };
+  }
+
+  function seqRule(lvl){
+    const start = ri(1, lvl===1?9:15);
+    const kind = lvl===1 ? ri(1,3) : lvl===2 ? ri(1,5) : ri(2,7);
+    const terms=[start]; let stepA=0, stepB=0, mul=0;
+    if(kind===1){ stepA = ri(2, lvl===1?5:9); for(let i=1;i<5;i++) terms.push(terms[i-1]+stepA) }
+    else if(kind===2){ stepA = ri(2, lvl===1?3:4); for(let i=1;i<5;i++) terms.push(terms[i-1]*stepA) }
+    else if(kind===3){ stepA=ri(1,4); stepB=ri(2,6); for(let i=1;i<5;i++) terms.push(terms[i-1] + (i%2?stepA:stepB)) }
+    else if(kind===4){ for(let i=1;i<5;i++) terms.push(terms[i-1]+i) }
+    else if(kind===5){ const n0=ri(1,4); terms.length=0; terms.push(n0,n0+ri(1,3)); for(let i=2;i<5;i++) terms.push(terms[i-1]+terms[i-2]) }
+    else if(kind===6){ stepA=ri(2,5); for(let i=1;i<5;i++) terms.push(terms[i-1]+stepA*i) }
+    else { stepA=ri(3,9); for(let i=1;i<5;i++) terms.push(terms[i-1]*2 - (i%2)) }
+    return terms;
+  }
+
+  function iq(diff){
+    const lvl = diff || 1;
+    const t = seqRule(lvl);
+    const shown = t.slice(0,4), ans = t[4];
+    const q = 'كمّل السلسلة: ' + shown.join('، ') + '، ؟';
+    const o = options(ans, Math.max(4, Math.round(ans*.25) || 4));
+    return { q, o:o.o, a:o.a, d:lvl };
+  }
+
+  return { math, iq };
+})();
+
+</script>
+<script>
+/* يلا جولة — المنطق الأساسي (Firebase + دورة اللعب) */
+window.YG = (function(){
+  const FB = {
+    apiKey: "AIzaSyA5usyVy37dxJCXsGlRCLfHyUnMnGhZux0",
+    authDomain: "quizna-d329e.firebaseapp.com",
+    databaseURL: "https://quizna-d329e-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "quizna-d329e",
+    storageBucket: "quizna-d329e.firebasestorage.app",
+    messagingSenderId: "307076766182",
+    appId: "1:307076766182:web:23bf76a9336b7f0b219e27"
+  };
+  firebase.initializeApp(FB);
+  const db = firebase.database();
+  const TS = firebase.database.ServerValue.TIMESTAMP;
+
+  const CATS = window.YG_CATS;
+  const BANK = window.YG_BANK;
+  const GEN  = window.YG_GEN;
+  const ALL_IDS = CATS.map(c=>c.id);
+  const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const ROOM_TTL = 6*60*60*1000;   // غرفة أقدم من 6 ساعات بتتقفل
+
+  const S = {
+    pid: null, name: '', room: null, isHost: false, state: null, offset: 0,
+    ref: null, round: null, myPick: null, qKey: null, closing: false, tick: null
+  };
+
+  const listeners = {};
+  function on(ev, fn){ (listeners[ev] = listeners[ev] || []).push(fn) }
+  function emit(ev, data){ (listeners[ev]||[]).forEach(f=>{ try{ f(data) }catch(e){ console.error(e) } }) }
+
+  /* ---------- هوية اللاعب ---------- */
+  function loadIdentity(){
+    let pid = sessionStorage.getItem('yg_pid');
+    if(!pid){ pid = 'p' + Math.random().toString(36).slice(2,10); sessionStorage.setItem('yg_pid', pid) }
+    S.pid = pid;
+    S.name = sessionStorage.getItem('yg_name') || localStorage.getItem('yg_name_last') || '';
+  }
+  function setName(n){
+    S.name = (n||'').trim().slice(0,14);
+    sessionStorage.setItem('yg_name', S.name);
+    try{ localStorage.setItem('yg_name_last', S.name) }catch(e){}
+  }
+
+  /* ---------- وقت السيرفر ---------- */
+  db.ref('.info/serverTimeOffset').on('value', s=>{ S.offset = s.val() || 0 });
+  function now(){ return Date.now() + S.offset }
+
+  /* ---------- كود الغرفة ---------- */
+  function newCode(){
+    let c = '';
+    for(let i=0;i<5;i++) c += CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];
+    return c;
+  }
+
+  /* ---------- بناء الجولة ---------- */
+  function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+  function mixOptions(item){
+    const idx = item.o.map((t,i)=>({t,i}));
+    const sh = shuffle(idx);
+    return { q:item.q, o:sh.map(x=>x.t), a: sh.findIndex(x=>x.i===item.a) };
+  }
+  function buildRound(cfg){
+    const cats = (cfg.cats && cfg.cats.length) ? cfg.cats.filter(c=>ALL_IDS.includes(c)) : ALL_IDS.slice();
+    const count = cfg.count || 15;
+    const per = Math.max(2, Math.ceil(count / cats.length));
+    const picked = [];
+    const seen = new Set();
+    cats.forEach(cat=>{
+      let pool;
+      if(cat==='math' || cat==='iq'){
+        pool = [];
+        for(let i=0;i<per*2;i++) pool.push(GEN[cat](Math.random()<.4?1:(Math.random()<.7?2:3)));
+      } else {
+        pool = shuffle(BANK[cat] || []);
+      }
+      let got = 0;
+      for(const it of pool){
+        if(got >= per) break;
+        const key = it.q;
+        if(seen.has(key)) continue;
+        seen.add(key); picked.push({...mixOptions(it), cat}); got++;
+      }
+    });
+    let out = shuffle(picked);
+    if(out.length < count){
+      const rest = [];
+      cats.forEach(cat=>{
+        if(cat==='math'||cat==='iq') return;
+        (BANK[cat]||[]).forEach(it=>{ if(!seen.has(it.q)) rest.push({...mixOptions(it), cat}) });
+      });
+      out = out.concat(shuffle(rest).slice(0, count - out.length));
+    }
+    return out.slice(0, count);
+  }
+
+  /* ---------- غرف ---------- */
+  async function create(){
+    const code = newCode();
+    const ref = db.ref('rooms/' + code);
+    const snap = await ref.once('value');
+    if(snap.exists()) return create();  // نادر جدًا
+    const data = {
+      createdAt: TS, hostId: S.pid, hostOnline: true, phase: 'lobby',
+      cfg: { cats: ALL_IDS.slice(), count: 15, secs: 20 },
+      players: { [S.pid]: { name: S.name, score: 0, online: true, joinedAt: TS } }
+    };
+    await ref.set(data);
+    attach(code, true);
+    return code;
+  }
+
+  async function join(code){
+    code = (code||'').trim().toUpperCase();
+    if(!/^[A-Z2-9]{5}$/.test(code)) throw new Error('الكود لازم يكون 5 حروف أو أرقام');
+    const ref = db.ref('rooms/' + code);
+    const snap = await ref.once('value');
+    if(!snap.exists()) throw new Error('الغرفة مش موجودة. اتأكد من الكود');
+    const room = snap.val();
+    if(room.createdAt && (now() - room.createdAt) > ROOM_TTL){
+      ref.remove().catch(()=>{});
+      throw new Error('الغرفة دي انتهت. اعمل غرفة جديدة');
+    }
+    const existing = (room.players||{})[S.pid];
+    const patch = { name: S.name, online: true };
+    if(!existing) { patch.score = 0; patch.joinedAt = TS }
+    await ref.child('players/'+S.pid).update(patch);
+    attach(code, room.hostId === S.pid);
+    return code;
+  }
+
+  function attach(code, isHost){
+    if(S.ref) S.ref.off();
+    S.room = code; S.isHost = isHost; S.ref = db.ref('rooms/' + code);
+    S.myPick = null; S.qKey = null; S.round = null; S.closing = false;
+    sessionStorage.setItem('yg_room', code);
+
+    // الحضور
+    const me = S.ref.child('players/'+S.pid+'/online');
+    me.onDisconnect().set(false);
+    if(isHost){
+      const h = S.ref.child('hostOnline');
+      h.onDisconnect().set(false);
+      S.ref.child('hostOnline').set(true);
+    }
+    S.ref.on('value', snap=>{
+      const st = snap.val();
+      if(!st){ emit('gone'); return }
+      S.state = st;
+      if(isHost) S.isHost = (st.hostId === S.pid);
+      emit('state', st);
+      hostTick(st);
+    });
+    emit('joined', { code, isHost });
+  }
+
+  /* ---------- سلطة الهوست ---------- */
+  let hostTimer = null;
+  function clearHostTimer(){ if(hostTimer){ clearTimeout(hostTimer); hostTimer = null } }
+
+  function hostTick(st){
+    if(!S.isHost) return;
+    if(st.phase === 'question' && st.q){
+      const key = st.q.idx + ':' + st.q.s;
+      if(S.qKey === key) return;
+      S.qKey = key; S.closing = false;
+      clearHostTimer();
+      const left = Math.max(0, (st.q.s + st.q.dur*1000) - now());
+      hostTimer = setTimeout(closeQuestion, left + 350);
+    } else if(st.phase === 'reveal'){
+      // بيتولى الجدولة closeQuestion نفسها
+    } else {
+      clearHostTimer();
+    }
+  }
+
+  async function closeQuestion(){
+    const st = S.state;
+    if(!S.isHost || !st || st.phase !== 'question' || S.closing) return;
+    S.closing = true;
+    const idx = st.q.idx;
+    const cur = S.round && S.round[idx];
+    if(!cur) return;
+    let ans = {};
+    try{ ans = (await S.ref.child('answers/'+idx).once('value')).val() || {} }catch(e){}
+    const players = st.players || {};
+    const gains = {}, upd = {};
+    Object.keys(players).forEach(pid=>{
+      const a = ans[pid]; let pts = 0;
+      if(a && typeof a.c === 'number' && a.c === cur.a){
+        const durMs = st.q.dur*1000;
+        const el = Math.max(0, Math.min(durMs, (a.t || 0) - st.q.s));
+        pts = 100 + Math.round(60 * (1 - el/durMs));
+      }
+      gains[pid] = pts;
+      upd['players/'+pid+'/score'] = (players[pid].score || 0) + pts;
+    });
+    upd['res'] = { a: cur.a, g: gains };
+    upd['phase'] = 'reveal';
+    try{ await S.ref.update(upd) }catch(e){ console.error(e) }
+    clearHostTimer();
+    hostTimer = setTimeout(()=>{ if(S.state && S.state.phase==='reveal') nextQuestion() }, 6500);
+  }
+
+  function publish(idx){
+    const it = S.round[idx];
+    return S.ref.update({
+      phase: 'question',
+      res: null,
+      q: { q: it.q, o: it.o, idx: idx, s: TS, dur: (S.state.cfg && S.state.cfg.secs) || 20, cat: it.cat }
+    });
+  }
+
+  async function startGame(){
+    if(!S.isHost || !S.state) return;
+    const cfg = S.state.cfg || { cats: ALL_IDS, count: 15, secs: 20 };
+    S.round = buildRound(cfg);
+    if(!S.round.length) throw new Error('مفيش أسئلة في الفئات دي');
+    try{ sessionStorage.setItem('yg_round', JSON.stringify({ room: S.room, round: S.round })) }catch(e){}
+    // تصفير النقاط
+    const upd = { 'answers': null, 'res': null };
+    Object.keys(S.state.players||{}).forEach(pid=>{ upd['players/'+pid+'/score'] = 0 });
+    await S.ref.update(upd);
+    await publish(0);
+  }
+
+  function nextQuestion(){
+    if(!S.isHost || !S.round) return;
+    const st = S.state; if(!st || st.phase !== 'reveal') return;
+    const idx = (st.q ? st.q.idx : -1) + 1;
+    if(idx >= S.round.length){ S.ref.update({ phase:'final' }); return }
+    publish(idx);
+  }
+
+  async function playAgain(){
+    if(!S.isHost) return;
+    const upd = { phase:'lobby', q:null, res:null, answers:null };
+    Object.keys(S.state.players||{}).forEach(pid=>{ upd['players/'+pid+'/score'] = 0 });
+    S.round = null; S.qKey = null; S.closing = false;
+    await S.ref.update(upd);
+  }
+
+  async function answer(i){
+    const st = S.state;
+    if(!st || st.phase !== 'question' || !st.q) return;
+    if(S.myPick !== null) return;
+    const durMs = st.q.dur*1000;
+    if(now() > st.q.s + durMs) return;
+    S.myPick = i;
+    emit('pick', i);
+    try{
+      await S.ref.child('answers/'+st.q.idx+'/'+S.pid).set({ c: i, t: TS });
+    }catch(e){ console.error(e) }
+    // لو الكل جاوب، الهوست بيقفل بدري
+    const players = st.players || {};
+    const total = Object.keys(players).length;
+    const answered = Object.keys((st.answers && st.answers[st.q.idx]) || {}).length + 1;
+    if(S.isHost && total > 0 && answered >= total && !S.closing){
+      clearHostTimer();
+      hostTimer = setTimeout(closeQuestion, 1200);
+    }
+  }
+
+  async function leave(){
+    try{
+      if(S.isHost && S.ref){ await S.ref.remove() }
+      else if(S.ref && S.pid){ await S.ref.child('players/'+S.pid+'/online').set(false) }
+    }catch(e){}
+    if(S.ref) S.ref.off();
+    sessionStorage.removeItem('yg_room');
+    S.ref = null; S.room = null; S.state = null; S.round = null; S.myPick = null;
+  }
+
+  async function updateCfg(patch){
+    if(!S.isHost || !S.ref) return;
+    const cfg = Object.assign({}, (S.state && S.state.cfg) || {}, patch);
+    await S.ref.child('cfg').set(cfg);
+  }
+
+  function setRoundFromCache(){
+    try{
+      const c = JSON.parse(sessionStorage.getItem('yg_round') || 'null');
+      if(c && c.room === S.room && Array.isArray(c.round)) S.round = c.round;
+    }catch(e){}
+  }
+
+  loadIdentity();
+  return {
+    S, on, emit, create, join, attach, startGame, nextQuestion, closeQuestion, playAgain,
+    answer, leave, updateCfg, setName, setRoundFromCache, now, CATS, ALL_IDS, buildRound
+  };
+})();
+
+/* يلا جولة — الواجهة */
+(function(){
+  const YG = window.YG, S = YG.S;
+  const $ = id => document.getElementById(id);
+  const SHAPES = ['▲','◆','●','■'];
+  const screens = ['s-home','s-lobby','s-play','s-final'];
+  let cur = 's-home', uiIdx = null, ticker = null;
+
+  function show(id){
+    if(cur === id) return;
+    screens.forEach(s => $(s).classList.toggle('active', s === id));
+    cur = id;
+  }
+  let toastT;
+  function toast(msg){
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+  function overlay(title, text, btnText, cb){
+    $('ov-title').textContent = title;
+    $('ov-text').textContent = text;
+    const b = $('ov-btn'); b.textContent = btnText || 'تمام';
+    b.onclick = () => { $('overlay').classList.remove('show'); if(cb) cb(); };
+    $('overlay').classList.add('show');
+  }
+  function codeLink(code){ return location.origin + location.pathname + '?r=' + code }
+
+  /* ---------- الصفحة الرئيسية ---------- */
+  function initHome(){
+    const q = new URLSearchParams(location.search).get('r');
+    if(q && /^[A-Za-z2-9]{5}$/.test(q)){ $('code').value = q.toUpperCase() }
+    $('name').value = S.name || '';
+    $('btn-create').onclick = async () => {
+      const n = $('name').value.trim();
+      if(n.length < 2) return err('اكتب اسمك الأول (حرفين على الأقل)');
+      err('');
+      YG.setName(n);
+      const btn = $('btn-create'); btn.disabled = true;
+      try{ await YG.create() }catch(e){ err('مش قادرين نعمل غرفة دلوقتي. جرّب تاني') }
+      btn.disabled = false;
+    };
+    $('btn-join').onclick = doJoin;
+    $('code').addEventListener('keydown', e => { if(e.key === 'Enter') doJoin() });
+    $('code').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,'') });
+  }
+  function err(m){ $('home-err').textContent = m }
+  async function doJoin(){
+    const n = $('name').value.trim();
+    if(n.length < 2) return err('اكتب اسمك الأول (حرفين على الأقل)');
+    const c = $('code').value.trim();
+    if(c.length !== 5) return err('الكود 5 حروف');
+    err(''); YG.setName(n);
+    const btn = $('btn-join'); btn.disabled = true;
+    try{ await YG.join(c) }
+    catch(e){ err(e.message || 'مش قادرين ندخل الغرفة') }
+    btn.disabled = false;
+  }
+
+  /* ---------- اللوبي ---------- */
+  function renderLobby(st){
+    show('s-lobby');
+    const code = S.room || '';
+    $('chip-code').textContent = code;
+    $('room-chip').style.display = 'inline-flex';
+    const big = $('codebig'); big.innerHTML = '';
+    code.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch; big.appendChild(s) });
+
+    const players = Object.entries(st.players || {}).sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0));
+    $('pcount').textContent = players.length;
+    const box = $('players'); box.innerHTML = '';
+    players.forEach(([pid,p])=>{
+      const el = document.createElement('div');
+      el.className = 'player' + (pid === st.hostId ? ' host' : '') + (p.online === false ? ' off' : '');
+      const av = document.createElement('span'); av.className = 'av'; av.textContent = (p.name||'؟').trim().charAt(0);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name || 'لاعب';
+      el.appendChild(av); el.appendChild(nm); box.appendChild(el);
+    });
+
+    $('lobby-status').textContent = S.isHost ? (players.length > 1 ? 'يلا نبدأ!' : 'مستنيين حد يدخل…') : 'مستنيين الهوست يبدأ';
+    $('btn-start').style.display = S.isHost ? '' : 'none';
+    $('btn-start').disabled = players.length < 1;
+
+    const cfg = st.cfg || { cats: YG.ALL_IDS, count: 15, secs: 20 };
+    const catsBox = $('cats'); catsBox.innerHTML = '';
+    YG.CATS.forEach(c=>{
+      const b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button';
+      b.textContent = c.emoji + ' ' + c.name;
+      const on = (cfg.cats||[]).includes(c.id);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(!S.isHost) b.disabled = true;
+      b.onclick = () => {
+        const list = new Set(cfg.cats || []);
+        on ? list.delete(c.id) : list.add(c.id);
+        if(!list.size) return toast('لازم تختار فئة واحدة على الأقل');
+        YG.updateCfg({ cats: [...list] });
+      };
+      catsBox.appendChild(b);
+    });
+    seg('seg-count', [10,15,20], cfg.count, S.isHost, v => YG.updateCfg({ count: v }));
+    seg('seg-time',  [15,20,30], cfg.secs, S.isHost, v => YG.updateCfg({ secs: v }));
+  }
+  function seg(id, values, current, enabled, cb){
+    const box = $(id); box.innerHTML = ''; box.toggleAttribute('disabled', !enabled);
+    values.forEach(v=>{
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = v;
+      b.setAttribute('aria-pressed', String(v === current));
+      if(!enabled) b.disabled = true;
+      b.onclick = () => cb(v);
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- السؤال ---------- */
+  function renderQuestion(st){
+    show('s-play');
+    const q = st.q;
+    if(uiIdx !== q.idx){
+      uiIdx = q.idx; S.myPick = null;
+      $('reveal-area').classList.add('hidden');
+      $('reveal-area').style.display = 'none';
+      $('qcat').textContent = (YG.CATS.find(c=>c.id === q.cat) || {name:''}).name;
+      $('qidx').textContent = 'سؤال ' + (q.idx + 1) + ' من ' + ((S.round && S.round.length) || st.cfg.count || '—');
+      $('qtext').textContent = q.q;
+      const opts = $('opts'); opts.innerHTML = '';
+      q.o.forEach((text, i)=>{
+        const b = document.createElement('button');
+        b.className = 'opt'; b.type = 'button'; b.dataset.i = i;
+        const sh = document.createElement('span'); sh.className = 'shape'; sh.textContent = SHAPES[i];
+        const tx = document.createElement('span'); tx.className = 'txt'; tx.textContent = text;
+        b.appendChild(sh); b.appendChild(tx);
+        b.onclick = () => pick(i, b);
+        opts.appendChild(b);
+      });
+    }
+    const players = st.players || {};
+    const answers = (st.answers && st.answers[q.idx]) || {};
+    const total = Object.keys(players).length;
+    const n = Object.keys(answers).length;
+    const mine = S.myPick !== null ? S.myPick : (answers[S.pid] ? answers[S.pid].c : null);
+    if(mine !== null){
+      [...$('opts').children].forEach(b=>{
+        const i = +b.dataset.i;
+        b.classList.toggle('picked', i === mine);
+        b.classList.toggle('dim', i !== mine);
+      });
+    }
+    $('note').textContent = mine !== null
+      ? 'جاوبت ✓ · ' + n + ' من ' + total + ' جاوبوا'
+      : (n > 0 ? n + ' من ' + total + ' جاوبوا' : '');
+    startTicker(st);
+  }
+  async function pick(i, el){
+    if(S.myPick !== null) return;
+    if(!S.state || S.state.phase !== 'question') return;
+    S.myPick = i;
+    [...$('opts').children].forEach(b=>{
+      const bi = +b.dataset.i;
+      b.classList.toggle('picked', bi === i);
+      b.classList.toggle('dim', bi !== i);
+    });
+    if(navigator.vibrate) try{ navigator.vibrate(18) }catch(e){}
+    await YG.answer(i);
+  }
+
+  function startTicker(st){
+    if(ticker) return;
+    ticker = setInterval(()=>{
+      const s = S.state;
+      if(!s || s.phase !== 'question' || !s.q){ stopTicker(); return }
+      const durMs = s.q.dur * 1000;
+      const left = Math.max(0, s.q.s + durMs - YG.now());
+      const frac = Math.max(0, Math.min(1, left / durMs));
+      $('tsec').textContent = Math.ceil(left/1000);
+      $('tprog').style.strokeDashoffset = (157.1 * (1 - frac)).toFixed(1);
+      $('qbar').style.transform = 'scaleX(' + frac.toFixed(3) + ')';
+      const t = $('timer');
+      t.classList.toggle('warn', frac <= .5 && frac > .25);
+      t.classList.toggle('danger', frac <= .25);
+      if(left <= 0){
+        [...$('opts').children].forEach(b=>b.classList.add('locked'));
+        if(!$('note').textContent.includes('الوقت')) $('note').textContent = 'الوقت خلص…';
+      }
+    }, 160);
+  }
+  function stopTicker(){ if(ticker){ clearInterval(ticker); ticker = null } }
+
+  /* ---------- الكشف ---------- */
+  function renderReveal(st){
+    show('s-play');
+    stopTicker();
+    const q = st.q, res = st.res || { a: -1, g: {} };
+    const answers = (st.answers && st.answers[q.idx]) || {};
+    const mineRaw = answers[S.pid] ? answers[S.pid].c : null;
+    const mine = mineRaw !== null ? mineRaw : S.myPick;
+
+    [...$('opts').children].forEach(b=>{
+      const i = +b.dataset.i;
+      b.classList.add('locked');
+      b.classList.remove('picked','dim');
+      if(i === res.a) b.classList.add('correct');
+      if(mine !== null && i === mine && i !== res.a) b.classList.add('wrong');
+      if(mine !== null && i !== mine && i !== res.a) b.classList.add('dim');
+    });
+    const gain = (res.g || {})[S.pid] || 0;
+    const top = $('rtop');
+    const rightText = q.o[res.a] || '';
+    if(mine === null){
+      top.className = 'reveal-top none';
+      top.innerHTML = '<div><div class="big">مجاوبتش</div><div class="sub">الإجابة الصح: ' + esc(rightText) + '</div></div>';
+    } else if(mine === res.a){
+      top.className = 'reveal-top good';
+      top.innerHTML = '<div><div class="big">+' + gain + ' نقطة</div><div class="sub">إجابة صح يا بطل ✓</div></div>';
+    } else {
+      top.className = 'reveal-top bad';
+      top.innerHTML = '<div><div class="big">غلط</div><div class="sub">الإجابة الصح: ' + esc(rightText) + '</div></div>';
+    }
+    $('note').textContent = '';
+    renderBoard($('rboard'), st, res.g || {}, 5, true);
+    $('reveal-area').classList.remove('hidden');
+    $('reveal-area').style.display = 'flex';
+    $('tsec').textContent = '0';
+    $('tprog').style.strokeDashoffset = '157.1';
+    $('qbar').style.transform = 'scaleX(0)';
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
+
+  function renderBoard(box, st, gains, limit, showGain){
+    const rows = Object.entries(st.players || {})
+      .map(([pid,p]) => ({ pid, name: p.name || 'لاعب', score: p.score || 0, gain: gains[pid] || 0 }))
+      .sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
+    box.innerHTML = '';
+    rows.slice(0, limit).forEach((r, i)=>{
+      const el = document.createElement('div');
+      el.className = 'brow' + (r.pid === S.pid ? ' me' : '');
+      const pos = document.createElement('span'); pos.className = 'pos'; pos.textContent = (i+1);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
+      const pts = document.createElement('span'); pts.className = 'pts'; pts.textContent = r.score;
+      el.appendChild(pos); el.appendChild(nm);
+      if(showGain && r.gain > 0){
+        const g = document.createElement('span'); g.className = 'gain'; g.textContent = '+' + r.gain; el.appendChild(g);
+      }
+      el.appendChild(pts);
+      box.appendChild(el);
+    });
+    if(!rows.length){ box.innerHTML = '<div class="brow"><span class="nm">مفيش لاعبين</span></div>' }
+  }
+
+  /* ---------- النهاية ---------- */
+  function renderFinal(st){
+    show('s-final'); stopTicker();
+    const rows = Object.entries(st.players || {})
+      .map(([pid,p]) => ({ pid, name: p.name || 'لاعب', score: p.score || 0 }))
+      .sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
+    const pod = $('podium'); pod.innerHTML = '';
+    const order = [rows[1], rows[0], rows[2]];
+    const classes = ['p2','p1','p3'], crowns = ['🥈','🥇','🥉'];
+    order.forEach((r, i)=>{
+      const d = document.createElement('div');
+      d.className = 'pod ' + classes[i];
+      if(!r){ d.innerHTML = '<div class="base" style="opacity:.25"></div>'; pod.appendChild(d); return }
+      d.innerHTML = '<div class="crown">' + crowns[i] + '</div>' +
+        '<div class="who">' + esc(r.name) + '</div>' +
+        '<div class="sc">' + r.score + ' نقطة</div>' +
+        '<div class="base">' + (i === 1 ? '1' : (i === 0 ? '2' : '3')) + '</div>';
+      pod.appendChild(d);
+    });
+    const box = $('finalboard'); box.innerHTML = '';
+    rows.forEach((r, i)=>{
+      const el = document.createElement('div');
+      el.className = 'brow' + (r.pid === S.pid ? ' me' : '');
+      el.innerHTML = '<span class="pos">' + (i+1) + '</span><span class="nm">' + esc(r.name) + '</span><span class="pts">' + r.score + '</span>';
+      box.appendChild(el);
+    });
+    $('btn-again').style.display = S.isHost ? '' : 'none';
+    $('btn-again').textContent = S.isHost ? 'جولة تانية في نفس الغرفة' : 'مستني الهوست يبدأ جولة جديدة';
+  }
+
+  /* ---------- التوجيه ---------- */
+  function render(st){
+    if(!st) return;
+    if(st.phase === 'lobby') renderLobby(st);
+    else if(st.phase === 'question') renderQuestion(st);
+    else if(st.phase === 'reveal') renderReveal(st);
+    else if(st.phase === 'final') renderFinal(st);
+    // الهوست خرج؟
+    if(!S.isHost && st.hostOnline === false && st.phase !== 'final'){
+      overlay('الهوست خرج من الغرفة', 'استنى شوية لو رجع، أو اعمل غرفة جديدة أنت وابعت الكود.', 'رجوع للرئيسية', ()=>{ YG.leave(); goHome() });
+    }
+  }
+  function goHome(){
+    stopTicker(); uiIdx = null; S.myPick = null;
+    $('room-chip').style.display = 'none';
+    show('s-home');
+  }
+
+  /* ---------- الربط ---------- */
+  YG.on('state', st => { render(st) });
+  YG.on('joined', ({ code }) => { $('chip-code').textContent = code });
+  YG.on('gone', () => {
+    if(S.isHost) { goHome(); toast('الغرفة اتقفلت') }
+    else overlay('الغرفة اتقفلت', 'الهوست قفل الغرفة. تقدر تعمل غرفة جديدة وتبعت الكود لأصحابك.', 'رجوع للرئيسية', goHome);
+  });
+
+  function init(){
+    initHome();
+    $('btn-copy').onclick = async () => {
+      try{ await navigator.clipboard.writeText(S.room); toast('الكود اتنسخ') }
+      catch(e){ toast('الكود: ' + S.room) }
+    };
+    $('btn-share').onclick = async () => {
+      const url = codeLink(S.room);
+      const data = { title: 'يلا جولة', text: 'تعالى نلعب «يلا جولة» — كود الغرفة ' + S.room, url };
+      if(navigator.share){ try{ await navigator.share(data); return }catch(e){} }
+      try{ await navigator.clipboard.writeText(url); toast('اللينك اتنسخ، ابعته لأصحابك') }
+      catch(e){ toast(url) }
+    };
+    $('btn-start').onclick = async () => {
+      const b = $('btn-start'); b.disabled = true; b.textContent = 'بيجهز الأسئلة…';
+      try{ YG.setRoundFromCache(); await YG.startGame() }
+      catch(e){ toast(e.message || 'حصلت مشكلة') }
+      b.disabled = false; b.textContent = 'ابدأ اللعبة';
+    };
+    $('btn-leave').onclick = async () => { await YG.leave(); goHome() };
+    $('btn-again').onclick = async () => { try{ await YG.playAgain() }catch(e){ toast('مش قادرين نبدأ من جديد') } };
+    $('btn-exit').onclick = async () => { await YG.leave(); goHome() };
+
+    // رجوع تلقائي لو الصفحة اتعملها refresh وهو في غرفة
+    const saved = sessionStorage.getItem('yg_room');
+    if(saved && S.name){
+      YG.join(saved).catch(()=>{ sessionStorage.removeItem('yg_room') });
+    }
+    window.addEventListener('pagehide', ()=>{
+      try{ if(S.ref && S.pid) S.ref.child('players/'+S.pid+'/online').set(false) }catch(e){}
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
