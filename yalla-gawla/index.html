@@ -254,6 +254,9 @@ main{flex:1; display:flex; flex-direction:column; justify-content:center; paddin
 .footer{margin-top:12px; text-align:center}
 .footer a{color:#8E82B4; font-size:12.5px; text-decoration:none}
 
+/* على الصفحة الرئيسية اللوجو في الهيرو كفاية */
+.on-home .topbar .brand{opacity:0; transition:opacity .2s}
+
 </style>
 </head>
 <body>
@@ -1097,6 +1100,8 @@ window.YG = (function(){
   function hostTick(st){
     if(!S.isHost) return;
     if(st.phase === 'question' && st.q){
+      // لو الوقت خلص والتاب كان في الخلفية، اقفل فورًا
+      if(!S.closing && now() > st.q.s + st.q.dur*1000 + 1200){ closeQuestion(); return }
       const key = st.q.idx + ':' + st.q.s;
       if(S.qKey === key) return;
       S.qKey = key; S.closing = false;
@@ -1178,10 +1183,9 @@ window.YG = (function(){
 
   async function answer(i){
     const st = S.state;
-    if(!st || st.phase !== 'question' || !st.q) return;
-    if(S.myPick !== null) return;
+    if(!st || st.phase !== 'question' || !st.q) return false;
     const durMs = st.q.dur*1000;
-    if(now() > st.q.s + durMs) return;
+    if(now() > st.q.s + durMs) return false;
     S.myPick = i;
     emit('pick', i);
     try{
@@ -1195,6 +1199,7 @@ window.YG = (function(){
       clearHostTimer();
       hostTimer = setTimeout(closeQuestion, 1200);
     }
+    return true;
   }
 
   async function leave(){
@@ -1223,7 +1228,8 @@ window.YG = (function(){
   loadIdentity();
   return {
     S, on, emit, create, join, attach, startGame, nextQuestion, closeQuestion, playAgain,
-    answer, leave, updateCfg, setName, setRoundFromCache, now, CATS, ALL_IDS, buildRound
+    answer, leave, updateCfg, setName, setRoundFromCache, now, CATS, ALL_IDS, buildRound,
+    kick: () => { if(S.state) hostTick(S.state) }
   };
 })();
 
@@ -1238,6 +1244,7 @@ window.YG = (function(){
   function show(id){
     if(cur === id) return;
     screens.forEach(s => $(s).classList.toggle('active', s === id));
+    document.body.classList.toggle('on-home', id === 's-home');
     cur = id;
   }
   let toastT;
@@ -1382,7 +1389,9 @@ window.YG = (function(){
   }
   async function pick(i, el){
     if(S.myPick !== null) return;
-    if(!S.state || S.state.phase !== 'question') return;
+    const st = S.state;
+    if(!st || st.phase !== 'question' || !st.q) return;
+    if(YG.now() > st.q.s + st.q.dur*1000) return;   // الوقت خلص
     S.myPick = i;
     [...$('opts').children].forEach(b=>{
       const bi = +b.dataset.i;
@@ -1560,6 +1569,7 @@ window.YG = (function(){
     if(saved && S.name){
       YG.join(saved).catch(()=>{ sessionStorage.removeItem('yg_room') });
     }
+    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) YG.kick() });
     window.addEventListener('pagehide', ()=>{
       try{ if(S.ref && S.pid) S.ref.child('players/'+S.pid+'/online').set(false) }catch(e){}
     });
