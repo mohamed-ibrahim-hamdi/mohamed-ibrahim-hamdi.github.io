@@ -6,6 +6,7 @@
 <title>Primo AI v2 — agent, tools and a virtual team on free models | بريمو AI</title>
 <meta name="description" content="Primo AI v2: one free multi-model assistant that routes each request to the best free model, runs real tools (web search, Python, JavaScript, files) in your browser, and splits a goal across a small virtual team. Your keys stay in your browser. بريمو AI: وكيل بيشتغل بأدوات حقيقية وفريق افتراضي على موديلات مجانية.">
 <meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c10'/%3E%3Ctext x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' fill='%237de3ff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://mohamed-ibrahim-hamdi.github.io/primo-ai/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -1329,6 +1330,15 @@ footer a{color:#8c96ac;text-decoration:underline}
     return wrap;
   }
 
+  function toolErrText(raw) {
+    var m = String(raw || "");
+    if (/high demand|UNAVAILABLE|503/i.test(m)) return t("eBusy", { provider: "" });
+    if (/\b429\b|quota|rate limit/i.test(m)) return t("e429", { provider: "", s: 60 });
+    if (/API key|401|403|invalid key/i.test(m)) return "API key rejected";
+    if (/timed out|timeout/i.test(m)) return m;
+    return m.slice(0, 240);
+  }
+
   function stepCard(item) {
     var el = document.createElement("div");
     el.className = "step";
@@ -1351,7 +1361,7 @@ footer a{color:#8c96ac;text-decoration:underline}
       else if (item.input && item.input.code) txt = item.input.code.slice(0, 900);
       else if (item.input && item.input.name) txt = item.input.name;
       if (item.result) {
-        if (item.result.ok === false) txt += "\n" + t("stepErr") + ": " + (item.result.error || "");
+        if (item.result.ok === false) txt += "\n" + t("stepErr") + ": " + toolErrText(item.result.error);
         else if (item.result.text) txt += "\n" + String(item.result.text).slice(0, 2500);
       }
     } else {
@@ -1566,7 +1576,7 @@ footer a{color:#8c96ac;text-decoration:underline}
     renderDots: renderDots, renderRoster: renderRoster, renderAttached: renderAttached, renderTabs: renderTabs,
     applyLang: applyLang, openSettings: openSettings, closeSettings: closeSettings, readKeysFromDialog: readKeysFromDialog,
     refreshModels: refreshModels, autogrow: autogrow, setBusy: setBusy, errText: errText, scrollDown: scrollDown,
-    metaRow: metaRow, stepCard: stepCard, finalCard: finalCard, providerStatus: providerStatus, $: $
+    metaRow: metaRow, stepCard: stepCard, toolErrText: toolErrText, finalCard: finalCard, providerStatus: providerStatus, $: $
   };
 })();
 /* Primo AI v2 — flows: chat, agent, team, settings wiring. */
@@ -1691,7 +1701,7 @@ footer a{color:#8c96ac;text-decoration:underline}
     } catch (e) {
       view.push({ role: "assistant", error: (e && e.name === "AbortError") ? U.t("agentStopped") : U.errText(e) });
     } finally {
-      S.roster = null;
+      if (S.roster) { ["lead", "research", "build", "review"].forEach(function (r) { if (S.roster[r] === "run") S.roster[r] = "done"; }); }
       U.renderRoster();
       U.setBusy(false); S.ctrl = null; U.save(); U.renderLog();
     }
